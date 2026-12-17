@@ -1,4 +1,4 @@
-"""Checks for a deliverable spec: schema, evidence, calculations, approval status, numbers and separation of duties.
+"""Checks for a deliverable spec: schema, evidence, calculations, approval status, numbers, units and separation of duties.
 
 An importable library with typed results (upstream's checker ran at import time as a script). Rule ideas
 adapted from upstream tools/spec/check.py (MIT): value in its excerpt (V-01), calc recomputes (B-08), numbers in
@@ -21,6 +21,20 @@ LITERAL = re.compile(r"(?<![\w.$])(\d+(?:[.,]\d+)*)(?![\w])")
 YEAR = re.compile(r"^(19|20)\d\d$")
 # number words that are not quantities: "one-time", "without one", calendar quarters
 WORD_EXEMPT = re.compile(r"\bone[- ]time\b|\b(with|without|no|any) one\b|\b(first|second|third|fourth) quarter\b", re.I)
+CHARTS = ("column", "bar", "waterfall")
+
+
+def unit_family(fmt_code=None, unit=None):
+    """'usd_m' for millions of dollars, 'pct' for percentages, None when neither (counts, scores, ratios)."""
+    if fmt_code is not None:
+        return "usd_m" if fmt_code.startswith("usd_m") else "pct" if fmt_code.startswith("pct") else None
+    u = (unit or "").strip().lower()
+    return "usd_m" if u in ("$m", "usd m", "usd_m") else "pct" if u in ("%", "percent", "pct") else None
+
+
+def label_family(label):
+    """The unit a chart's axis label names: '$M' or '%'."""
+    return "usd_m" if re.search(r"\$M\b", label or "") else "pct" if "%" in (label or "") else None
 
 
 @dataclass
@@ -253,6 +267,10 @@ def check(spec, base_dir=None, schema_path=SCHEMA_PATH):
                 r.add("EV-02", "fail", "excerpt is not found word for word in the source document", where)
         if c.get("version") and c.get("source_id") in sources and c["version"] != sources[c["source_id"]]["version"]:
             r.add("EV-03", "fail", f"claim cites version {c['version']}, the register holds {sources[c['source_id']]['version']}", where)
+        stated = unit_family(unit=c.get("unit"))
+        if stated and c.get("value") is not None and unit_family(c.get("format") or "dec1") != stated:
+            r.add("UNIT-01", "fail", f"unit {c['unit']} is shown with format {c.get('format') or 'dec1'}; "
+                                     f"a $M value is never shown as a percentage, nor a percentage as $M", where)
         if t == "assumption":
             a = c.get("assumption")
             if not a:
@@ -330,6 +348,14 @@ def check(spec, base_dir=None, schema_path=SCHEMA_PATH):
                 tot = vals[totals[0]["claim"]]
                 if abs(run - tot) > max(0.011, abs(tot) * 0.005):
                     r.add("WF-01", "fail", f"steps sum to {run:.6g} but the total is {tot}", where)
+        if sl["archetype"] in CHARTS:
+            plotted = [x.get("claim") for x in sl.get("points", []) + sl.get("steps", []) if isinstance(x, dict) and x.get("claim") in claims]
+            fams = {unit_family(claims[c].get("format") or "dec1") for c in plotted}
+            named = label_family(sl.get("unit_label"))
+            if len(fams) > 1:
+                r.add("UNIT-01", "fail", "one chart plots values in different units ($M, % or counts)", where)
+            elif named and fams and fams != {named}:
+                r.add("UNIT-01", "fail", f"the chart label names {'$M' if named == 'usd_m' else '%'} but the plotted values are not in that unit", where)
         if sl["archetype"] != "cover" and sl.get("title") in claims and claims[sl["title"]]["type"] not in ("analysis", "recommendation", "fact"):
             r.add("TT-01", "fail", "an action title is a fact, analysis or recommendation claim", where)
     r.on_slides = on_slides
