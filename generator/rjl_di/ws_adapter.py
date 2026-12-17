@@ -17,8 +17,14 @@ What the adapter decides, and what it refuses:
 - Each document's text in the export must hash to the file registered for that source; a changed document is refused.
 - Gate approvals come from the runs of the three template workflows: analysis plan (workflow 1), storyline
   (workflow 2), final release (workflow 3, approved only with the named second approval).
-- Unsigned exports are refused unless allow_unsigned is set (the example exports are unsigned).
+- Signatures: Workflow Studio signs each run evidence export with Ed25519 (src/lib/evidence-signing.ts signEvidence).
+  With a trusted key set, each signed export is verified (verify_export) and its key id recorded; an export whose
+  content changed, whose key is not trusted or whose signature does not verify is always refused. Unsigned exports,
+  and signed exports when no trusted key set is given, are refused unless allow_unsigned is set (example mode; the
+  example exports are unsigned). The spec records each export's signature status in engagement.export_signatures.
 """
+import base64
+import decimal
 import hashlib
 import json
 import os
@@ -31,6 +37,132 @@ GATE_BY_WORKFLOW = {"Decision Intelligence 1": "analysis_plan", "Decision Intell
 
 class AdapterError(ValueError):
     pass
+
+
+# ---------- Workflow Studio export signatures (src/lib/evidence-signing.ts) ----------
+EVIDENCE_FORMAT = "rjl-workflow-evidence@1"
+_SURROGATE = re.compile("[\ud800-\udfff]")
+
+
+def _js_number(x):
+    """A JSON number as JavaScript's JSON.stringify writes it (shortest round-trip digits, ECMAScript layout)."""
+    if isinstance(x, int) and abs(x) < 2 ** 53:
+        return str(x)
+    x = float(x)
+    if x != x or x in (float("inf"), float("-inf")):
+        return "null"
+    if x == 0:
+        return "0"
+    t = decimal.Decimal(repr(abs(x))).normalize().as_tuple()
+    digits = "".join(map(str, t.digits))
+    k, n = len(digits), t.exponent + len(digits)
+    if k <= n <= 21:
+        out = digits + "0" * (n - k)
+    elif 0 < n <= 21:
+        out = digits[:n] + "." + digits[n:]
+    elif -6 < n <= 0:
+        out = "0." + "0" * -n + digits
+    else:
+        e = n - 1
+        out = (digits[0] + ("." + digits[1:] if k > 1 else "")) + "e" + ("+" if e >= 0 else "-") + str(abs(e))
+    return ("-" if x < 0 else "") + out
+
+
+def _js_string(s):
+    out = json.dumps(s, ensure_ascii=False)
+    return _SURROGATE.sub(lambda m: f"\\u{ord(m.group(0)):04x}", out)  # lone surrogates, as JSON.stringify writes them
+
+
+def canonical_json(value):
+    """Workflow Studio's canonicalJson: keys sorted by UTF-16 code units, no spaces, JSON.stringify's numbers and strings."""
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, (int, float)):
+        return _js_number(value)
+    if isinstance(value, str):
+        return _js_string(value)
+    if isinstance(value, (list, tuple)):
+        return "[" + ",".join(canonical_json(v) for v in value) + "]"
+    if isinstance(value, dict):
+        keys = sorted(value, key=lambda k: k.encode("utf-16-be", "surrogatepass"))
+        return "{" + ",".join(_js_string(k) + ":" + canonical_json(value[k]) for k in keys) + "}"
+    raise TypeError(f"not a JSON value: {type(value).__name__}")
+
+
+def export_sha256(export):
+    """SHA-256 of the export without its integrity block, in canonical form: what Workflow Studio signs."""
+    body = {k: v for k, v in export.items() if k != "integrity"}
+    return hashlib.sha256(canonical_json(body).encode("utf-8", "surrogatepass")).hexdigest()
+
+
+def key_id(public_key_raw):
+    """Workflow Studio's key id: the first 16 hex characters of the SHA-256 of the raw 32-byte Ed25519 public key."""
+    return hashlib.sha256(public_key_raw).hexdigest()[:16]
+
+
+def load_trusted_keys(path):
+    """Trusted Workflow Studio public keys from a JSON file, as {key id: raw public key}.
+
+    Accepts the evidence-key endpoint's response ({"keyId", "publicKey"}), {"keys": [{"key_id", "public_key"}, ...]}
+    (the Context Engine's workflow_evidence_keys entries as JSON) or a plain list of such entries. Each entry's key id
+    must be the one its public key gives. Public keys only: a file holding anything that looks like a private key is
+    refused."""
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if isinstance(data, dict) and "publicKey" in data:
+        entries = [{"key_id": data.get("keyId"), "public_key": data["publicKey"]}]
+    elif isinstance(data, dict):
+        entries = data.get("keys", [])
+    else:
+        entries = data
+    if not isinstance(entries, list) or not entries:
+        raise AdapterError(f"{path}: no trusted keys found")
+    out = {}
+    for e in entries:
+        if not isinstance(e, dict) or any("private" in str(k).lower() or k in ("d", "seed") for k in e):
+            raise AdapterError(f"{path}: trusted key entries hold a key id and a public key only")
+        try:
+            raw = base64.b64decode(e["public_key"], validate=True)
+        except (KeyError, TypeError, ValueError):
+            raise AdapterError(f"{path}: an entry has no base64 public_key") from None
+        if len(raw) != 32:
+            raise AdapterError(f"{path}: public key {e.get('key_id')} is not a raw 32-byte Ed25519 key")
+        if e.get("key_id") != key_id(raw):
+            raise AdapterError(f"{path}: key id {e.get('key_id')} does not match its public key ({key_id(raw)})")
+        out[e["key_id"]] = raw
+    return out
+
+
+def verify_export(export, trusted_keys):
+    """Verify one export's Ed25519 signature against the trusted keys. Returns the signature record; raises
+    AdapterError with the reason when the export is unsigned or does not verify."""
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    run = (export.get("run") or {}).get("id")
+    i = export.get("integrity")
+    if not i:
+        raise AdapterError(f"run {run}: unsigned export")
+    if i.get("format") != EVIDENCE_FORMAT or i.get("alg") != "Ed25519":
+        raise AdapterError(f"run {run}: not a Workflow Studio Ed25519 evidence signature")
+    sha = export_sha256(export)
+    if sha != i.get("sha256"):
+        raise AdapterError(f"run {run}: content changed after export (SHA-256 does not match the signed digest)")
+    kid = i.get("keyId")
+    trusted = trusted_keys.get(kid)
+    if trusted is None:
+        raise AdapterError(f"run {run}: signed by key {kid}, which is not in the trusted key set")
+    if i.get("publicKey") != base64.b64encode(trusted).decode("ascii"):
+        raise AdapterError(f"run {run}: the export's public key is not the trusted key {kid}")
+    message = f"{EVIDENCE_FORMAT}\n{i.get('signedAt')}\n{sha}".encode("utf-8")
+    try:
+        Ed25519PublicKey.from_public_bytes(trusted).verify(base64.b64decode(i.get("signature") or ""), message)
+    except (InvalidSignature, ValueError):
+        raise AdapterError(f"run {run}: signature does not verify with trusted key {kid}") from None
+    return {"run": run, "status": "verified", "key_id": kid, "signed_at": i["signedAt"], "sha256": sha}
 
 
 def _sha(text):
@@ -56,9 +188,11 @@ def _person(people, who):
     return dict(p)
 
 
-def adapt(exports, overlay, base_dir, allow_unsigned=False):
-    """exports: list of parsed Workflow Studio evidence exports. Returns (spec, notes)."""
+def adapt(exports, overlay, base_dir, allow_unsigned=False, trusted_keys=None):
+    """exports: list of parsed Workflow Studio evidence exports; trusted_keys: {key id: raw Ed25519 public key}
+    (load_trusted_keys). Returns (spec, notes)."""
     notes = []
+    signatures = []
     people = overlay["people"]
     sources = {s["id"]: dict(s) for s in overlay["sources"]}
     by_file = {os.path.basename(s["path"]): sid for sid, s in sources.items() if s.get("path")}
@@ -83,6 +217,16 @@ def adapt(exports, overlay, base_dir, allow_unsigned=False):
             if not allow_unsigned:
                 raise AdapterError("unsigned export: verify Workflow Studio's signature, or pass allow_unsigned for example material")
             notes.append(f"unsigned export accepted: run {ex['run']['id']}")
+            signatures.append({"run": ex["run"]["id"], "status": "unsigned"})
+        elif trusted_keys:
+            sig = verify_export(ex, trusted_keys)
+            notes.append(f"signature verified: run {sig['run']}, key id {sig['key_id']}")
+            signatures.append(sig)
+        else:
+            if not allow_unsigned:
+                raise AdapterError("signed export but no trusted keys: pass the trusted Workflow Studio public keys to verify it")
+            notes.append(f"signature not verified (no trusted keys given): run {ex['run']['id']}")
+            signatures.append({"run": ex["run"]["id"], "status": "not_verified", "key_id": ex["integrity"].get("keyId", "")})
         run, title = ex["run"], ex["workflow"]["definition"]["title"]
         review = run.get("review") or {}
         accepted = run.get("status") == "accepted" and review.get("decision") == "accepted"
@@ -220,6 +364,7 @@ def adapt(exports, overlay, base_dir, allow_unsigned=False):
 
     eng = dict(overlay["engagement"])
     eng["workflow_runs"] = runs
+    eng["export_signatures"] = signatures
     spec = {
         "spec_version": "rjl-di-spec/0.1",
         "engagement": eng,

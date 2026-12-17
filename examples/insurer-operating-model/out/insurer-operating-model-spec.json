@@ -34,6 +34,24 @@
    "04d06237-44bd-5783-b770-c84c3bef6a47",
    "9b9f0f6b-b71c-532d-8ab5-44aef7c9c7c4",
    "35593fdc-3b2a-565d-82a5-98258bc60f46"
+  ],
+  "export_signatures": [
+   {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "status": "unsigned"
+   },
+   {
+    "run": "04d06237-44bd-5783-b770-c84c3bef6a47",
+    "status": "unsigned"
+   },
+   {
+    "run": "9b9f0f6b-b71c-532d-8ab5-44aef7c9c7c4",
+    "status": "unsigned"
+   },
+   {
+    "run": "35593fdc-3b2a-565d-82a5-98258bc60f46",
+    "status": "unsigned"
+   }
   ]
  },
  "deck": {

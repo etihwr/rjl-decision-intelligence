@@ -30,7 +30,9 @@ python -I generator/rjl-di.py build --export examples/insurer-operating-model/ws
   --base examples/insurer-operating-model --out out --allow-unsigned
 ```
 
-`--allow-unsigned` is needed only because the example exports are unsigned; real exports are signed.
+`--allow-unsigned` is needed only because the example exports are unsigned. Real Workflow Studio exports are signed
+with Ed25519; pass `--trusted-keys KEYS.json` instead and the adapter verifies each export's signature and key id
+(see `generator/README.md`).
 
 The finished example pack (deck, PDF, workbook and check report) is in `examples/insurer-operating-model/out/`.
 

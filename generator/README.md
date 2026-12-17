@@ -28,14 +28,38 @@ under `python -I` (isolated mode).
 
 ```bash
 python -I rjl-di.py build --export RUN1.json RUN2.json ... --overlay engagement-overlay.json \
-    --base <engagement folder> --out <output folder> --name <name> [--allow-unsigned]
+    --base <engagement folder> --out <output folder> --name <name> [--trusted-keys KEYS.json] [--allow-unsigned]
 python -I rjl-di.py check SPEC.json --base <engagement folder>
 python -I rjl-di.py render SPEC.json --out <folder> --base <engagement folder>
 python -I rjl-di.py recheck SPEC.json          # public https sources only
 python -I rjl-di.py template RJL-Master-Deck-v7.3.pptx rjl_di/templates/rjl-di-template.pptx
 ```
 
-`--allow-unsigned` accepts exports without Workflow Studio's Ed25519 signature; use it only for example material.
+## Export signatures
+
+Workflow Studio signs each run evidence export (`src/lib/evidence-signing.ts`): the export without its `integrity`
+block is written as canonical JSON (keys sorted, no spaces), hashed with SHA-256, and the line
+`rjl-workflow-evidence@1\n<signedAt>\n<sha256>` is signed with Ed25519. The key id is the first 16 hex characters of
+the SHA-256 of the raw public key, and the public key is published at `/workflow/api/evidence-key`.
+
+With `--trusted-keys KEYS.json`, the adapter (`ws_adapter.verify_export`) recomputes the digest, checks that the key
+id is in the trusted set and that the export carries that key, and verifies the signature with the trusted key, not
+the one embedded in the file. `KEYS.json` holds public keys only, in any of these shapes: the evidence-key endpoint's
+response (`{"keyId", "publicKey"}`), `{"keys": [{"key_id", "public_key"}]}` (the Context Engine's
+`workflow_evidence_keys` entries as JSON), or a list of such entries; an entry whose key id does not match its public key
+is refused.
+
+| Export | `--trusted-keys` given | Result |
+|---|---|---|
+| Signed, verifies | yes | accepted; spec records `verified` and the key id |
+| Signed, content changed, untrusted key or bad signature | yes | always refused, even with `--allow-unsigned` |
+| Signed | no | refused; with `--allow-unsigned` accepted as `not_verified` |
+| Unsigned (`"integrity": null`) | either | refused; with `--allow-unsigned` accepted as `unsigned` |
+
+Each run's status is in the spec's `engagement.export_signatures` and in the command's notes. `--allow-unsigned` is
+example mode: the example exports in `examples/` are unsigned. A valid signature shows the export is unchanged since
+Workflow Studio exported it; it does not show the recorded work was correct. Verification uses the `cryptography`
+package, imported only when a signed export is verified (Pyodide also ships a build of it).
 
 ## Security fixes (each tested in `tests/test_security.py`)
 

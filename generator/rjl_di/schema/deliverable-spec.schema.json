@@ -29,7 +29,17 @@
           "type": "object", "additionalProperties": false, "required": ["name", "version"],
           "properties": {"name": {"type": "string"}, "version": {"type": "string"}, "fingerprint": {"type": "string"}}
         },
-        "workflow_runs": {"type": "array", "items": {"type": "string", "maxLength": 80}, "maxItems": 20}
+        "workflow_runs": {"type": "array", "items": {"type": "string", "maxLength": 80}, "maxItems": 20},
+        "export_signatures": {
+          "type": "array", "maxItems": 20,
+          "description": "Set by the Workflow Studio adapter: each run export's signature status. verified: Ed25519 signature checked against a trusted key (key_id); unsigned or not_verified: accepted only in example mode (allow_unsigned).",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["run", "status"],
+            "properties": {"run": {"type": "string", "maxLength": 80}, "status": {"enum": ["verified", "unsigned", "not_verified"]},
+                           "key_id": {"type": "string", "maxLength": 64}, "signed_at": {"type": "string", "maxLength": 40},
+                           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+          }
+        }
       }
     },
     "deck": {

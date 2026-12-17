@@ -34,7 +34,7 @@ example figure; nothing here is a client result.
 
 ## Rebuild
 
-From `di-prototype/`:
+From the repository root:
 
 ```bash
 python -I examples/insurer-operating-model/ws-export/make_example_exports.py
@@ -43,3 +43,7 @@ EX=examples/insurer-operating-model
 python -I generator/rjl-di.py build --export $EX/ws-export/run-*.json --overlay $EX/engagement-overlay.json \
     --base $EX --out $EX/out --name insurer-operating-model --allow-unsigned
 ```
+
+The example exports are unsigned (`"integrity": null`), so the build needs `--allow-unsigned` and records each run as
+`unsigned` in the spec's `engagement.export_signatures`. After a deliberate rebuild, review the pack and then refresh
+the structure goldens with `python -I generator/tests/golden.py --write`.

@@ -1,0 +1,25 @@
+{
+ "about": "Produced by tests/fixtures/make_ws_vectors.mjs with Node.js 22, using Workflow Studio's canonicalJson and signEvidence message layout (src/lib/evidence-signing.ts). The key pair was generated for that run and discarded; only the public key and signature are kept. Example material, not a Workflow Studio key.",
+ "export_sha256": {
+  "run-3-storyline-approval.json": "f51d8a5906ed7f31b90ac716c95148c85fe9676235fee5b591a06c0e61aeeb14",
+  "run-1-evidence-extraction-a.json": "38b3ffe4334c024cb90664642a200d1f1c9c131b33940ff1446c85a608191184",
+  "run-2-evidence-extraction-b.json": "13a626296c4a92217c959693dfb5cc11232f475d7800e42d3642809e766797e4",
+  "run-4-final-release.json": "b9090705382e1b664ee23ba791c4a52964d2cf207e39d933b9b42b256d857bb8"
+ },
+ "canonical_input": "canonical-json-input.json",
+ "canonical_output": "{\"Z\":{\"z\":null,\"😀\":true,\"Ａ\":false},\"a\":[0.1,1e+21,1e-7,1.2345678901234569e+23,0,5e-324,1.7976931348623157e+308,100,0.0000025,0.000001,100000000000000000000,12345.678],\"b\":1,\"lone\":\"\\ud800x\",\"nested\":{\"x\":{},\"y\":[]},\"é\":\"line\\nbreak \\\"quoted\\\" \\\\ tab\\t \\u0001   \"}",
+ "canonical_sha256": "7c54662854ab16322c58104af0048600969e2e06b2ff58e1cf0fb413842122a6",
+ "node_signed": {
+  "file": "run-3-storyline-approval.json",
+  "integrity": {
+   "format": "rjl-workflow-evidence@1",
+   "alg": "Ed25519",
+   "keyId": "20e4020a0700ee21",
+   "publicKey": "C/2PFoUcm8yaSOCrbb3hkw1m9LU33mDdLmoeJ5dOtrc=",
+   "signedAt": "2026-12-17T12:00:00.000Z",
+   "sha256": "f51d8a5906ed7f31b90ac716c95148c85fe9676235fee5b591a06c0e61aeeb14",
+   "signature": "Ed2xDOve1vaFrpZc9meGTShag1Yj4TkWgzTSc7FlUj6TjGTFp5bLESx4VPkhDKuYQCcjTMU5G7ziSzvrpMbXCw==",
+   "verify": "https://rjlsol.com/workflow/api/evidence-key"
+  }
+ }
+}

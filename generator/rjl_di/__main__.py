@@ -2,9 +2,11 @@
 
   check   SPEC [--base DIR]                      run the checker; exit 1 on any failure
   render  SPEC --out DIR [--base DIR]            render the deck and the evidence workbook (refused if the check fails)
-  adapt   --export RUN.json ... --overlay OVERLAY.json --base DIR --out SPEC [--allow-unsigned]
-  build   --export RUN.json ... --overlay OVERLAY.json --base DIR --out DIR [--allow-unsigned] [--name NAME]
+  adapt   --export RUN.json ... --overlay OVERLAY.json --base DIR --out SPEC [--trusted-keys KEYS.json] [--allow-unsigned]
+  build   --export RUN.json ... --overlay OVERLAY.json --base DIR --out DIR [--trusted-keys KEYS.json] [--allow-unsigned] [--name NAME]
                                                  adapt + check + render, the "Generate the deliverable pack" step
+          --trusted-keys: Workflow Studio public keys; each signed export is verified against them
+          --allow-unsigned: example mode; accepts unsigned exports, or signed ones without --trusted-keys
   recheck SPEC                                   re-check excerpts of public https sources (no local or private hosts)
   template MASTER.pptx OUT.pptx                  rebuild the RJL template from the master deck
 
@@ -48,6 +50,7 @@ def main(argv=None):
         a.add_argument("--overlay", required=True)
         a.add_argument("--base", required=True)
         a.add_argument("--out", required=True)
+        a.add_argument("--trusted-keys", help="JSON file of trusted Workflow Studio public keys (key id and public key)")
         a.add_argument("--allow-unsigned", action="store_true")
         a.add_argument("--name", default="deliverable")
     k = sub.add_parser("recheck"); k.add_argument("spec")
@@ -70,7 +73,8 @@ def main(argv=None):
         with open(args.overlay, encoding="utf-8") as f:
             overlay = json.load(f)
         try:
-            spec, notes = ws_adapter.adapt(ws_adapter.load_exports(args.export), overlay, args.base, args.allow_unsigned)
+            trusted = ws_adapter.load_trusted_keys(args.trusted_keys) if args.trusted_keys else None
+            spec, notes = ws_adapter.adapt(ws_adapter.load_exports(args.export), overlay, args.base, args.allow_unsigned, trusted)
         except ws_adapter.AdapterError as e:
             print(f"adapter refused: {e}", file=sys.stderr)
             return 1
