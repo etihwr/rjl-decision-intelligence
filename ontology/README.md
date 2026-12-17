@@ -3,7 +3,7 @@
 The business meaning of an RJL Decision Intelligence engagement's evidence register, in Ontology Studio's import
 formats. Nothing has been imported into a live project or released.
 
-- `evidence-ontology.knowledge.json`: Knowledge JSON (schemaVersion 1) with 36 terms and 43 relations, namespace
+- `evidence-ontology.knowledge.json`: Knowledge JSON (schemaVersion 1) with 36 terms and 44 relations, namespace
   `https://rjlsol.com/vocab/decision-intelligence/evidence#` (to confirm before publication). Classes: Engagement,
   Business question, Hypothesis, Source, Source location, Claim with its types (Fact, Analysis, Assumption,
   Recommendation, Unknown, plus Hypothesis), Calculation, Conflict, Deliverable, Decision, Approval gate (analysis
