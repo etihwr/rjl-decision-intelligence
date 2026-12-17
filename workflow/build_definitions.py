@@ -99,7 +99,7 @@ def definition(title, purpose, output, steps, reviewer, decider, evidence, requi
 
 W1 = definition(
     "Decision Intelligence 1: intake, evidence and analysis plan",
-    "Stages 1 to 3 of an RJL Decision Intelligence engagement: agree the business question, admit the source documents with their metadata, propose evidence register claims from them, and structure the problem into an issue tree, hypotheses and an analysis plan for the engagement partner to approve.",
+    "Stages 1 to 3 of an RJL Decision Intelligence engagement: agree the business question, admit the source documents with their metadata, propose evidence register claims from them, and structure the problem into an issue tree, hypotheses and an analysis plan for the engagement partner to approve. First of three linked workflows: Decision Intelligence 2 starts from the plan approved at gate 1.",
     "An engagement brief, a source inventory with versions and conflicts, grounded claim proposals from the evidence extraction (value, quote, location, measured confidence), and an analysis plan: problem statement, issue tree, hypotheses and counter-hypotheses, required analyses, assumptions and open questions, decision criteria.",
     [
         step("draft", "Stage 1: engagement brief",
@@ -122,7 +122,7 @@ W1 = definition(
 
 W2 = definition(
     "Decision Intelligence 2: analysis and storyline",
-    "Stages 4 and 5: classify every material finding, build the calculations and assumptions, and turn the analysis into a decision narrative and a storyline of action titles, each page carrying only claims from the evidence register, for the engagement partner to approve.",
+    "Stages 4 and 5: classify every material finding, build the calculations and assumptions, and turn the analysis into a decision narrative and a storyline of action titles, each page carrying only claims from the evidence register, for the engagement partner to approve. Second of three linked workflows: it starts from the analysis plan approved in Decision Intelligence 1, and Decision Intelligence 3 starts from the storyline approved at gate 2.",
     "The evidence register with every claim classified (fact, analysis, assumption, hypothesis, recommendation, unknown), its source and location or calculation, confidence with rationale and status; the assumptions log; options and trade-offs; the recommendation; and the storyline: one action title per page with the claim ids it carries.",
     [
         step("draft", "Stage 4: classify findings and build calculations",
@@ -158,7 +158,7 @@ Recorded here by the engagement lead: spec SHA-256, ontology release, check resu
 
 W3 = definition(
     "Decision Intelligence 3: deliverables, quality review, release and handoff",
-    "Stages 6 to 8: generate the executive deck and evidence workbook from the approved register, run the automated checks and the quality review, release the pack through a two-person gate, and hand the recommendation over for execution.",
+    "Stages 6 to 8: generate the executive deck and evidence workbook from the approved register, run the automated checks and the quality review, release the pack through a two-person gate, and hand the recommendation over for execution. Third of three linked workflows: it starts from the storyline approved in Decision Intelligence 2.",
     "The deliverable pack (executive deck with editable charts and sources on each page, evidence workbook with live calculations), the check report, the quality review, the execution handoff (workstreams, owners and decision rights, milestones, funding assumptions, KPIs, risks and controls, first 30, 60 and 90 day actions) and the release record.",
     [
         step("draft", "Stage 6: release scope",
