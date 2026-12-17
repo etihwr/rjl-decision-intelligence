@@ -1,0 +1,32 @@
+# Decision Intelligence backlog (updated after the prototype)
+
+Source: the prioritized backlog from the design assessment, with status after the
+insurer prototype. Complexity: S (days), M (one to two weeks), L (two to four weeks), unverified judgement.
+
+Status: **Done** (acceptance criteria met in the prototype), **Partly** (what is missing is listed), **Not started**.
+
+| # | Task | Status | Done in the prototype | Remaining, with acceptance criteria | Size left |
+|---|---|---|---|---|---|
+| 1 | RJL-owned repository with attribution | Done (17 Dec 2026) | `generator/LICENSES/` holds the MIT text and copyright line; `generator/NOTICE.md` lists each upstream file as reused, modified, replaced or excluded; no research folder, skill or legacy `src/`; PyMuPDF excluded | Owner decision on the repository. AC: private RJL repository created from `di-prototype/`; CI runs the tests; the only upstream name is in the licence file name and NOTICE | S |
+| 2 | Deliverable spec v0.1 | Done | `generator/rjl_di/schema/deliverable-spec.schema.json`: claim type, status, source origin, version, effective date, SHA-256, reviewer, confidence, extraction provenance, conflicts, approvals; the insurer example validates | | |
+| 3 | Checks library | Partly | `rjl_di/checks.py`: importable, typed results, 30 rules including calculations, excerpts, values in excerpts, number literals and number words, approved-only with calc chains, assumptions never facts, waterfalls reconcile, separation of duties; 15 negative tests | AC: every rule has at least one negative test (not yet: TOK-01, HY-01, RC-01, UK-01, CF-01, CF-02, AP-01, AP-02, REF-01, ID-01, NUM-02 exemptions); unit checks (a $M value never shown as a percentage) | S |
+| 4 | Workbook writer hardened | Done | All text written as strings with the quote prefix for leading = + - @ (tested); formulas only from calcs that pass the arithmetic evaluator; register, assumptions, scenarios and slide trace reference Calculations cells; 11 tabs; 295 formulas recalculated with 0 errors | | |
+| 5 | PowerPoint renderer on the RJL master | Partly | RJL master layouts with title placeholders added; titles in placeholders; speaker notes; chart alt text; native editable charts; measured text fitting; passes the pptx validator; all 14 slides reviewed as images | AC: deck opened and reviewed in desktop PowerPoint; 12 pt floor decided and built 16 Dec 2026 (content 12 pt minimum, source lines 10 pt); RJL Dark layout used for section dividers when decks grow | S |
+| 6 | Render gate | Done | Renderers refuse a spec with any checker failure and refuse unapproved claims even when called directly; DRAFT stamp on every slide until the final release and its second approval are recorded; tested | | |
+| 7 | Evidence ontology release | Partly | Draft ontology in Knowledge JSON and glossary CSV (36 terms, every term a proposal), checked with Ontology Studio's import preview; Workflow Studio vocabulary built from it; spec records the ontology name and version | AC: imported into an Ontology Studio project and released by its owner; spec records the release fingerprint; checker refuses claim types or statuses not in that release | M |
+| 8 | Context Engine citation link | Not started | Schema has an `engine_citation` field per source; excerpts are checked against the registered file and its SHA-256 | AC: each excerpt references a Context Engine citation (document, version, locator, hash); a test proves every on-slide number traces to a workbook row and a citation | L |
+| 9 | Workflow Studio engagement template | Partly | Three linked definitions in Workflow Studio's format (8 stages, 3 gates, named reviewers, high risk, named second approval by the risk and compliance reviewer); evidence extraction configuration for Extract to schema; generator run sheet step; adapter from run exports to spec, tested | AC: definitions pass Workflow Studio's own zod contract and load into a staging workspace; the release record holds the spec and output hashes; adapter verifies the Ed25519 signature of each export instead of `--allow-unsigned` | M |
+| 10 | Model drafting adapter | Not started | Deliberately not built: proposals come from Workflow Studio's extraction step, which grounds every value in the document | AC as assessed: provider replaceable, no tools, document text passed as quoted data, prompt-injection test documents do not change output structure | M |
+| 11 | Insurer example package | Done | Nine example documents labelled "EXAMPLE MATERIAL"; four Workflow Studio exports; full run produces deck and workbook; every slide number traces to the register (tested); checker clean (0 failures, 0 warnings) | | |
+| 12 | Golden-file tests | Not started | Structure tests exist (layouts, titles, charts, labels, tabs, formulas) | AC: deck and workbook structure compared with approved golden outputs in CI | S |
+
+## Added during the prototype
+
+| # | Task | Status | Acceptance criteria | Size |
+|---|---|---|---|---|
+| 13 | Route Workflow Studio's AI calls through a client's enterprise gateway | Later | Workflow Studio model calls (extraction, drafting) can be sent through a client-designated gateway by configuration; no provider key held by RJL for that client; gateway host and policy recorded in the run evidence; tested against a stub gateway | M |
+| 14 | "Generate the deliverable pack" as a Workflow Studio server step | Later | A step kind that calls the generator on RJL's approved runtime and attaches the deck, workbook, check report and hashes to the run; refused if the check fails; needs a Workflow Studio change | M |
+| 15 | Export signature verification in the adapter | Not started | Adapter verifies Workflow Studio's Ed25519 signature and key id; unsigned exports refused outside example mode (today refused unless `--allow-unsigned`) | S |
+| 16 | Lock dependencies with hashes | Not started | `requirements.txt` pinned with hashes; install from a lock file in CI | S |
+| 17 | Isolated parsing for re-checks | Not started | Public pages for `recheck` fetched and parsed in an isolated worker with size and time limits (the https and public-host rules are done and tested) | S |
+| 18 | Scenario messaging | Done (16 Dec 2026) | Decided to show the range. A waterfall slide with `range_claim` shows the low to high range under the chart, computed by the workbook's scenario rule; the trace test checks the figures. A checker rule that requires a range on every value slide is still open | S |

@@ -1,0 +1,87 @@
+{
+  "type": "rjl-decision-intelligence-engagement-template",
+  "schemaVersion": 1,
+  "name": "RJL Decision Intelligence engagement",
+  "status": "Prototype template; not loaded into any live Workflow Studio workspace.",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Engagement intake",
+      "workflow": "Decision Intelligence 1: intake, evidence and analysis plan",
+      "step": "Stage 1: engagement brief"
+    },
+    {
+      "stage": 2,
+      "name": "Context and evidence intake",
+      "workflow": "Decision Intelligence 1: intake, evidence and analysis plan",
+      "step": "Stage 2: evidence extraction (claim proposals)"
+    },
+    {
+      "stage": 3,
+      "name": "Problem structuring",
+      "workflow": "Decision Intelligence 1: intake, evidence and analysis plan",
+      "step": "Stage 3: problem structure and analysis plan"
+    },
+    {
+      "stage": 4,
+      "name": "Research and analysis",
+      "workflow": "Decision Intelligence 2: analysis and storyline",
+      "step": "Stage 4: classify findings and build calculations"
+    },
+    {
+      "stage": 5,
+      "name": "Synthesis and recommendation",
+      "workflow": "Decision Intelligence 2: analysis and storyline",
+      "step": "Stage 5: options, recommendation and decision narrative"
+    },
+    {
+      "stage": 6,
+      "name": "Deliverable generation",
+      "workflow": "Decision Intelligence 3: deliverables, quality review, release and handoff",
+      "step": "Stage 6: generate the deliverable pack"
+    },
+    {
+      "stage": 7,
+      "name": "Quality assurance and approval",
+      "workflow": "Decision Intelligence 3: deliverables, quality review, release and handoff",
+      "step": "Stage 7: quality review"
+    },
+    {
+      "stage": 8,
+      "name": "Execution handoff",
+      "workflow": "Decision Intelligence 3: deliverables, quality review, release and handoff",
+      "step": "Stage 8: execution handoff"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "analysis_plan",
+      "workflow": "Decision Intelligence 1: intake, evidence and analysis plan",
+      "approver": "Engagement partner (named reviewer)",
+      "separation": "The person who started the run cannot review it."
+    },
+    {
+      "gate": "storyline",
+      "workflow": "Decision Intelligence 2: analysis and storyline",
+      "approver": "Engagement partner (named reviewer)",
+      "separation": "The preparer cannot approve; only claims approved here are rendered."
+    },
+    {
+      "gate": "final_release",
+      "workflow": "Decision Intelligence 3: deliverables, quality review, release and handoff",
+      "approver": "Quality reviewer, then the risk and compliance reviewer as named second approver",
+      "separation": "Workflow Studio refuses the person who started the run and the first reviewer as second approver; the generator's checker also refuses a final release by the storyline approver."
+    }
+  ],
+  "roles": [
+    "Engagement lead (preparer)",
+    "Engagement partner",
+    "Quality reviewer",
+    "Risk and compliance reviewer"
+  ],
+  "files": {
+    "1": "definitions/1-intake-evidence-analysis-plan.json",
+    "2": "definitions/2-analysis-and-storyline.json",
+    "3": "definitions/3-deliverables-release-handoff.json"
+  }
+}

@@ -1,0 +1,3590 @@
+{
+ "spec_version": "rjl-di-spec/0.1",
+ "engagement": {
+  "id": "ENG-EX-CMI-01",
+  "client": "Corvane Mutual Insurance (example company)",
+  "industry": "Property and casualty insurance, mid-sized mutual (example)",
+  "question": "Where should Corvane start its data and AI operating-model change, and what will it cost and return over three years?",
+  "decision": "Approve a target data and AI operating model and wave 1 funding",
+  "audience": "Executive committee",
+  "scope": [
+   "Data and AI organization, roles and decision rights",
+   "Data ownership and quality",
+   "Model governance and validation",
+   "Three-year value model and roadmap"
+  ],
+  "exclusions": [
+   "Vendor selection",
+   "Individual role or staffing decisions",
+   "Legal or regulatory advice"
+  ],
+  "horizon": "Three years from January 2027",
+  "example": true,
+  "classification": "Example material: invented company, example figures",
+  "prepared_by": {
+   "role": "Engagement lead",
+   "handle": "ex-lead-01"
+  },
+  "ontology_release": {
+   "name": "RJL evidence ontology (draft)",
+   "version": "0.1.0"
+  },
+  "workflow_runs": [
+   "6c17e6bb-8257-55b4-898b-fbc337612b89",
+   "04d06237-44bd-5783-b770-c84c3bef6a47",
+   "9b9f0f6b-b71c-532d-8ab5-44aef7c9c7c4",
+   "35593fdc-3b2a-565d-82a5-98258bc60f46"
+  ]
+ },
+ "deck": {
+  "title": "Data and AI operating model: where to start",
+  "subtitle": "Executive committee decision pack for Corvane Mutual Insurance, an example engagement",
+  "date": "December 2026",
+  "footer": "RJL Decision Intelligence  |  Example engagement: invented company, example figures, not client results"
+ },
+ "sources": [
+  {
+   "id": "S01",
+   "title": "Sponsor interview notes",
+   "origin": "client",
+   "kind": "Interview notes",
+   "owner": "Engagement lead (RJL), reviewed by interviewees",
+   "path": "sources/S01-sponsor-interview-notes.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "67b3fe9e51e42225b0cb233020ac40b1c634d1fb95ea00b6b7b2ceda62a1c17e",
+   "version": "1.0",
+   "effective_date": "2026-11-12"
+  },
+  {
+   "id": "S02",
+   "title": "Data and analytics roles by function (HR extract)",
+   "origin": "client",
+   "kind": "HR extract",
+   "owner": "HR business partner, Corporate Functions",
+   "path": "sources/S02-data-roles-headcount.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "042dd6a907ad5c7fb25ca3268605bec9bd8ef2bc9771673fb89144bafc1a61a6",
+   "version": "1.2",
+   "effective_date": "2026-09-30"
+  },
+  {
+   "id": "S03",
+   "title": "AI use-case inventory",
+   "origin": "client",
+   "kind": "Inventory",
+   "owner": "Office of the Chief Data Officer",
+   "path": "sources/S03-ai-use-case-inventory.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "3cff6d43dc5432dfd41aebe6f581758900a883f47cbd4ebcfc7f6692bd5e2e9a",
+   "version": "2.1",
+   "effective_date": "2026-10-31"
+  },
+  {
+   "id": "S04",
+   "title": "Data domain ownership and quality report",
+   "origin": "client",
+   "kind": "Governance report",
+   "owner": "Data governance office",
+   "path": "sources/S04-data-domain-ownership-and-quality.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "7d7e6a2920509ff2714978010ed67230a016b828183234602ab00ddec5ce7ea6",
+   "version": "3.0",
+   "effective_date": "2026-09-30"
+  },
+  {
+   "id": "S05",
+   "title": "Data and AI spend, 2026 forecast (finance extract)",
+   "origin": "client",
+   "kind": "Finance extract",
+   "owner": "Finance business partner, Technology",
+   "path": "sources/S05-data-and-ai-spend-2026.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "9cac46373c972c4130925398070ba72aeef6643585a652c0fd44f35649133fdd",
+   "version": "1.0",
+   "effective_date": "2026-10-15"
+  },
+  {
+   "id": "S06",
+   "title": "Claims operations KPI report, 2026",
+   "origin": "client",
+   "kind": "KPI report",
+   "owner": "Claims performance office",
+   "path": "sources/S06-claims-operations-kpis.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "45f51af5ea4a9a2ff18c8b0410638d6f5285cb651a8f97d06ce700efbfb4c0b0",
+   "version": "4.2",
+   "effective_date": "2026-10-31"
+  },
+  {
+   "id": "S07",
+   "title": "Memo: governance of AI and statistical models",
+   "origin": "client",
+   "kind": "Memo",
+   "owner": "Chief Risk Officer",
+   "path": "sources/S07-model-risk-memo.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "c8f4b86eadfbabb457eb12c01dce82b1c6b804f312567d2f4ed4a97c1d964c6c",
+   "version": "1.1",
+   "effective_date": "2026-11-04"
+  },
+  {
+   "id": "S08",
+   "title": "Workshop output: operating model options",
+   "origin": "rjl",
+   "kind": "Workshop output",
+   "owner": "Engagement lead (RJL)",
+   "path": "sources/S08-operating-model-options-workshop.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "b38b927334e47c5d155b503394e7699459b6b99704114d0a75a8eab48ea9a5e8",
+   "version": "1.0",
+   "effective_date": "2026-11-26"
+  },
+  {
+   "id": "S09",
+   "title": "Value model planning assumptions",
+   "origin": "rjl",
+   "kind": "Planning assumptions",
+   "owner": "Engagement lead (RJL)",
+   "path": "sources/S09-planning-assumptions.md",
+   "classification": "Example material",
+   "permitted_use": "Prototype demonstration only",
+   "sha256": "5d91c8dab23bc3fa5f6073ecbcc33210bdaf2d3cff0cdbd0935a4998d4163d9e",
+   "version": "0.3",
+   "effective_date": "2026-12-01"
+  }
+ ],
+ "claims": [
+  {
+   "id": "A01",
+   "type": "assumption",
+   "text": "Share of distributed analyst time spent on duplicate data preparation: {A01}",
+   "value": 0.25,
+   "format": "pct0",
+   "source_id": "S09",
+   "location": "Assumptions table, row A01",
+   "excerpt": "| A01 | Share of distributed analyst time spent on duplicate data preparation | 25% | 15% | 35% | Midpoint of the analysts' own estimate in the sponsor interviews |",
+   "assumption": {
+    "basis": "Midpoint of the analysts' own estimate in the sponsor interviews",
+    "owner": "Engagement lead",
+    "test": "Time study in claims and underwriting in wave 1",
+    "low": 0.15,
+    "high": 0.35
+   },
+   "confidence": {
+    "level": "low",
+    "rationale": "Planning assumption with a stated basis and range; to be tested in wave 1."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "A02",
+   "type": "assumption",
+   "text": "Share of claims leakage removed by leakage analytics: {A02}",
+   "value": 0.1,
+   "format": "pct0",
+   "source_id": "S09",
+   "location": "Assumptions table, row A02",
+   "excerpt": "| A02 | Share of claims leakage removed by leakage analytics | 10% | 5% | 15% | RJL planning judgement for a first program |",
+   "assumption": {
+    "basis": "RJL planning judgement for a first program",
+    "owner": "Engagement lead",
+    "test": "Track leakage against the internal audit baseline after go-live",
+    "low": 0.05,
+    "high": 0.15
+   },
+   "confidence": {
+    "level": "low",
+    "rationale": "Planning assumption with a stated basis and range; to be tested in wave 1."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "A03",
+   "type": "assumption",
+   "text": "Reduction in external services spend: {A03}",
+   "value": 0.4,
+   "format": "pct0",
+   "source_id": "S09",
+   "location": "Assumptions table, row A03",
+   "excerpt": "| A03 | Reduction in external services spend | 40% | 25% | 50% | Work brought into the hub and the spokes |",
+   "assumption": {
+    "basis": "Work brought into the hub and the spokes",
+    "owner": "Engagement lead",
+    "test": "Contract review with procurement in wave 1",
+    "low": 0.25,
+    "high": 0.5
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Planning assumption with a stated basis and range; to be tested in wave 1."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "A04",
+   "type": "assumption",
+   "text": "One-time platform consolidation cost: {A04}",
+   "value": 4.5,
+   "format": "usd_m1",
+   "source_id": "S09",
+   "location": "Assumptions table, row A04",
+   "excerpt": "| A04 | One-time platform consolidation cost | $4.5M | $3.5M | $6.0M | Planning estimate, not a vendor quote |",
+   "assumption": {
+    "basis": "Planning estimate, not a vendor quote",
+    "owner": "Engagement lead",
+    "test": "Vendor quotes before wave 2 funding",
+    "low": 3.5,
+    "high": 6.0
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Planning assumption with a stated basis and range; to be tested in wave 1."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "A05",
+   "type": "assumption",
+   "text": "One-time operating model change cost: {A05}",
+   "value": 2.0,
+   "format": "usd_m1",
+   "source_id": "S09",
+   "location": "Assumptions table, row A05",
+   "excerpt": "| A05 | One-time operating model change cost | $2.0M | $1.5M | $2.8M | Planning estimate for design, hiring and training |",
+   "assumption": {
+    "basis": "Planning estimate for design, hiring and training",
+    "owner": "Engagement lead",
+    "test": "Hiring plan and training budget in wave 1",
+    "low": 1.5,
+    "high": 2.8
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Planning assumption with a stated basis and range; to be tested in wave 1."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "A06",
+   "type": "assumption",
+   "text": "New hub roles: {A06}",
+   "value": 9,
+   "format": "int",
+   "source_id": "S09",
+   "location": "Assumptions table, row A06",
+   "excerpt": "| A06 | New hub roles | 9 | 7 | 12 | Hub lead, platform owner, standards, and a model validation team |",
+   "assumption": {
+    "basis": "Hub lead, platform owner, standards and a model validation team",
+    "owner": "Engagement lead",
+    "test": "Hub design approved by the executive committee",
+    "low": 7,
+    "high": 12
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Planning assumption with a stated basis and range; to be tested in wave 1."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "A07",
+   "type": "assumption",
+   "text": "Loaded cost per new hub role, per year: {A07}",
+   "value": 0.15,
+   "format": "usd_m2",
+   "source_id": "S09",
+   "location": "Assumptions table, row A07",
+   "excerpt": "| A07 | Loaded cost per new hub role, per year | $0.15M | $0.13M | $0.18M | Planning estimate |",
+   "assumption": {
+    "basis": "Planning estimate",
+    "owner": "Engagement lead",
+    "test": "Salary benchmarks from HR",
+    "low": 0.13,
+    "high": 0.18
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Planning assumption with a stated basis and range; to be tested in wave 1."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "A08",
+   "type": "assumption",
+   "text": "Benefit ramp factor over three years: {A08}",
+   "value": 1.85,
+   "format": "dec2",
+   "source_id": "S09",
+   "location": "Assumptions table, row A08",
+   "excerpt": "| A08 | Benefit ramp over three years (25%, 60% and 100% of run rate) | 1.85 | 1.50 | 2.20 | Planning judgement |",
+   "assumption": {
+    "basis": "Planning judgement for a phased ramp to full run rate",
+    "owner": "Engagement lead",
+    "test": "Review the ramp at the end of wave 1",
+    "low": 1.5,
+    "high": 2.2
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Planning assumption with a stated basis and range; to be tested in wave 1."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "E01",
+   "type": "analysis",
+   "text": "Most data and analytics roles sit in business functions, outside the central data team.",
+   "source_id": "S02",
+   "location": "Line 11",
+   "excerpt": "Key finding: Most data and analytics roles sit in business functions, outside the central data team.",
+   "version": "1.2",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: not stated); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "document": "sources/S02-data-roles-headcount.md",
+    "concept": "claim_statement",
+    "figure_type": null
+   }
+  },
+  {
+   "id": "E02",
+   "type": "analysis",
+   "text": "Only a few AI use cases have reached production, and most have no named business owner.",
+   "source_id": "S03",
+   "location": "Line 11",
+   "excerpt": "Key finding: Only a few AI use cases have reached production, and most have no named business owner.",
+   "version": "2.1",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: not stated); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "document": "sources/S03-ai-use-case-inventory.md",
+    "concept": "claim_statement",
+    "figure_type": null
+   }
+  },
+  {
+   "id": "E03",
+   "type": "analysis",
+   "text": "Domains with a named business owner meet their data quality targets far more often than domains without one.",
+   "source_id": "S04",
+   "location": "Line 11",
+   "excerpt": "Key finding: Domains with a named business owner meet their data quality targets far more often than domains without one.",
+   "version": "3.0",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: not stated); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "document": "sources/S04-data-domain-ownership-and-quality.md",
+    "concept": "claim_statement",
+    "figure_type": null
+   }
+  },
+  {
+   "id": "E04",
+   "type": "analysis",
+   "text": "Spend on data and AI is spread across the platform, the central team, distributed teams and external services.",
+   "source_id": "S05",
+   "location": "Line 11",
+   "excerpt": "Key finding: Spend on data and AI is spread across the platform, the central team, distributed teams and external services.",
+   "version": "1.0",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: not stated); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "document": "sources/S05-data-and-ai-spend-2026.md",
+    "concept": "claim_statement",
+    "figure_type": null
+   }
+  },
+  {
+   "id": "E05",
+   "type": "analysis",
+   "text": "Claims leakage is the largest measurable cost the claims function could reduce with analytics.",
+   "source_id": "S06",
+   "location": "Line 11",
+   "excerpt": "Key finding: Claims leakage is the largest measurable cost the claims function could reduce with analytics.",
+   "version": "4.2",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: not stated); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "document": "sources/S06-claims-operations-kpis.md",
+    "concept": "claim_statement",
+    "figure_type": null
+   }
+  },
+  {
+   "id": "E06",
+   "type": "analysis",
+   "text": "AI pilots stall because nobody owns the data they depend on.",
+   "source_id": "S01",
+   "location": "Line 11",
+   "excerpt": "Key finding: AI pilots stall because nobody owns the data they depend on.",
+   "version": "1.0",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: not stated); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "04d06237-44bd-5783-b770-c84c3bef6a47",
+    "document": "sources/S01-sponsor-interview-notes.md",
+    "concept": "claim_statement",
+    "figure_type": null
+   }
+  },
+  {
+   "id": "E07",
+   "type": "analysis",
+   "text": "None of the models in production has an independent validation on file.",
+   "source_id": "S07",
+   "location": "Line 12",
+   "excerpt": "Key finding: None of the models in production has an independent validation on file.",
+   "version": "1.1",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: not stated); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "04d06237-44bd-5783-b770-c84c3bef6a47",
+    "document": "sources/S07-model-risk-memo.md",
+    "concept": "claim_statement",
+    "figure_type": null
+   }
+  },
+  {
+   "id": "E08",
+   "type": "analysis",
+   "text": "Participants scored the hybrid hub and spoke model highest on both speed to value and control.",
+   "source_id": "S08",
+   "location": "Line 11",
+   "excerpt": "Key finding: Participants scored the hybrid hub and spoke model highest on both speed to value and control.",
+   "version": "1.0",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: not stated); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "04d06237-44bd-5783-b770-c84c3bef6a47",
+    "document": "sources/S08-operating-model-options-workshop.md",
+    "concept": "claim_statement",
+    "figure_type": null
+   }
+  },
+  {
+   "id": "E09",
+   "type": "analysis",
+   "text": "The value model rests on planning assumptions that wave 1 must test.",
+   "source_id": "S09",
+   "location": "Line 12",
+   "excerpt": "Key finding: The value model rests on planning assumptions that wave 1 must test.",
+   "version": "0.3",
+   "confidence": {
+    "level": "medium",
+    "rationale": "The document's own stated finding (figure type: Assumption); not yet classified."
+   },
+   "reviewer": {
+    "role": "Engagement lead",
+    "handle": "ex-lead-01"
+   },
+   "status": "draft",
+   "extracted": {
+    "run": "04d06237-44bd-5783-b770-c84c3bef6a47",
+    "document": "sources/S09-planning-assumptions.md",
+    "concept": "claim_statement",
+    "figure_type": "Assumption"
+   }
+  },
+  {
+   "id": "F01",
+   "type": "fact",
+   "text": "Central data team: {F01} FTE",
+   "value": 38.0,
+   "format": "int",
+   "unit": "FTE",
+   "period": "30 September 2026",
+   "source_id": "S02",
+   "location": "Line 15",
+   "excerpt": "Central data team FTE: 38",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 15; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S02-data-roles-headcount.md",
+    "concept": "central_data_fte",
+    "proposed": "38",
+    "final": "38",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "1.2",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F02",
+   "type": "fact",
+   "text": "Data roles in business functions (HR count, contractors included): {F02} FTE",
+   "value": 81.0,
+   "format": "int",
+   "unit": "FTE",
+   "period": "30 September 2026",
+   "source_id": "S02",
+   "location": "Line 16",
+   "excerpt": "Distributed data roles FTE: 81",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.891, Line 16; reviewer action: confirmed (Stated twice in the document with the same value.)."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S02-data-roles-headcount.md",
+    "concept": "distributed_data_fte",
+    "proposed": "81",
+    "final": "81",
+    "confidence": 0.891,
+    "route": "review",
+    "reviewer_action": "confirmed"
+   },
+   "version": "1.2",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F03",
+   "type": "fact",
+   "text": "Total data and analytics roles: {F03} FTE",
+   "value": 119,
+   "format": "int",
+   "unit": "FTE",
+   "period": "30 September 2026",
+   "source_id": "S02",
+   "location": "Summary, total line",
+   "excerpt": "Total data roles FTE: 119",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F04",
+   "type": "fact",
+   "text": "Data roles in business functions (finance count, employees only): {F04} FTE",
+   "value": 74.0,
+   "format": "int",
+   "unit": "FTE",
+   "period": "2026 forecast",
+   "source_id": "S05",
+   "location": "Line 29",
+   "excerpt": "Distributed data roles FTE: 74",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 29; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S05-data-and-ai-spend-2026.md",
+    "concept": "distributed_data_fte",
+    "proposed": "74",
+    "final": "74",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "1.0",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F05",
+   "type": "fact",
+   "text": "AI use cases in the inventory: {F05}",
+   "value": 24.0,
+   "format": "int",
+   "unit": "use cases",
+   "period": "31 October 2026",
+   "source_id": "S03",
+   "location": "Line 15",
+   "excerpt": "AI use cases in inventory: 24",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 15; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S03-ai-use-case-inventory.md",
+    "concept": "ai_use_cases_total",
+    "proposed": "24",
+    "final": "24",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "2.1",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F06",
+   "type": "fact",
+   "text": "AI use cases in production: {F06}",
+   "value": 3.0,
+   "format": "int",
+   "unit": "use cases",
+   "period": "31 October 2026",
+   "source_id": "S03",
+   "location": "Line 16",
+   "excerpt": "AI use cases in production: 3",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 16; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S03-ai-use-case-inventory.md",
+    "concept": "ai_use_cases_in_production",
+    "proposed": "3",
+    "final": "3",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "2.1",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F07",
+   "type": "fact",
+   "text": "AI use cases with a named business owner: {F07}",
+   "value": 9.0,
+   "format": "int",
+   "unit": "use cases",
+   "period": "31 October 2026",
+   "source_id": "S03",
+   "location": "Line 19",
+   "excerpt": "Use cases with a named business owner: 9",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 19; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S03-ai-use-case-inventory.md",
+    "concept": "ai_use_cases_with_owner",
+    "proposed": "9",
+    "final": "9",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "2.1",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F08",
+   "type": "fact",
+   "text": "Data domains in scope: {F08}",
+   "value": 12.0,
+   "format": "int",
+   "unit": "domains",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Line 15",
+   "excerpt": "Data domains in scope: 12",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 15; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S04-data-domain-ownership-and-quality.md",
+    "concept": "data_domains_total",
+    "proposed": "12",
+    "final": "12",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "3.0",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F09",
+   "type": "fact",
+   "text": "Data domains with a named owner: {F09}",
+   "value": 5.0,
+   "format": "int",
+   "unit": "domains",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Line 16",
+   "excerpt": "Domains with a named owner: 5",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 16; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S04-data-domain-ownership-and-quality.md",
+    "concept": "data_domains_with_owner",
+    "proposed": "5",
+    "final": "5",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "3.0",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F10",
+   "type": "fact",
+   "text": "Policy domain (owned): {F10} of quality targets met",
+   "value": 0.94,
+   "format": "pct0",
+   "unit": "%",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Table 2, row Policy",
+   "excerpt": "| Policy | Yes | 94% |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F11",
+   "type": "fact",
+   "text": "Claims domain (owned): {F11} of quality targets met",
+   "value": 0.91,
+   "format": "pct0",
+   "unit": "%",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Table 2, row Claims",
+   "excerpt": "| Claims | Yes | 91% |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F12",
+   "type": "fact",
+   "text": "Billing domain (owned): {F12} of quality targets met",
+   "value": 0.92,
+   "format": "pct0",
+   "unit": "%",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Table 2, row Billing",
+   "excerpt": "| Billing | Yes | 92% |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F13",
+   "type": "fact",
+   "text": "Underwriting risk domain (owned): {F13} of quality targets met",
+   "value": 0.88,
+   "format": "pct0",
+   "unit": "%",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Table 2, row Underwriting risk",
+   "excerpt": "| Underwriting risk | Yes | 88% |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F14",
+   "type": "fact",
+   "text": "Product domain (owned): {F14} of quality targets met",
+   "value": 0.9,
+   "format": "pct0",
+   "unit": "%",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Table 2, row Product",
+   "excerpt": "| Product | Yes | 90% |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F15",
+   "type": "fact",
+   "text": "Customer domain (no owner): {F15} of quality targets met",
+   "value": 0.63,
+   "format": "pct0",
+   "unit": "%",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Table 2, row Customer",
+   "excerpt": "| Customer | No | 63% |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F16",
+   "type": "fact",
+   "text": "Agent and broker domain (no owner): {F16} of quality targets met",
+   "value": 0.58,
+   "format": "pct0",
+   "unit": "%",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Table 2, row Agent and broker",
+   "excerpt": "| Agent and broker | No | 58% |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F17",
+   "type": "fact",
+   "text": "Reinsurance domain (no owner): {F17} of quality targets met",
+   "value": 0.71,
+   "format": "pct0",
+   "unit": "%",
+   "period": "Q3 2026",
+   "source_id": "S04",
+   "location": "Table 2, row Reinsurance",
+   "excerpt": "| Reinsurance | No | 71% |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F18",
+   "type": "fact",
+   "text": "Data platform and licences: {F18}",
+   "value": 9.8,
+   "format": "usd_m1",
+   "unit": "$M",
+   "period": "2026 forecast",
+   "source_id": "S05",
+   "location": "Table 3, row Data platform and licences",
+   "excerpt": "| Data platform and licences | 9.8 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F19",
+   "type": "fact",
+   "text": "Central data team cost: {F19}",
+   "value": 7.6,
+   "format": "usd_m1",
+   "unit": "$M",
+   "period": "2026 forecast",
+   "source_id": "S05",
+   "location": "Table 3, row Central data team",
+   "excerpt": "| Central data team | 7.6 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F20",
+   "type": "fact",
+   "text": "Distributed data team cost: {F20}",
+   "value": 10.2,
+   "format": "usd_m1",
+   "unit": "$M",
+   "period": "2026 forecast",
+   "source_id": "S05",
+   "location": "Line 24",
+   "excerpt": "Distributed team cost: $10.2M",
+   "confidence": {
+    "level": "medium",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.396, Line 24; reviewer action: corrected (Table heading states USD millions; the number of millions is recorded.)."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S05-data-and-ai-spend-2026.md",
+    "concept": "distributed_team_spend",
+    "proposed": "$10.2M",
+    "final": "10.2",
+    "confidence": 0.396,
+    "route": "review",
+    "reviewer_action": "corrected"
+   },
+   "version": "1.0",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F21",
+   "type": "fact",
+   "text": "External services spend: {F21}",
+   "value": 3.8,
+   "format": "usd_m1",
+   "unit": "$M",
+   "period": "2026 forecast",
+   "source_id": "S05",
+   "location": "Line 25",
+   "excerpt": "External services spend: $3.8M",
+   "confidence": {
+    "level": "medium",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.396, Line 25; reviewer action: corrected (Table heading states USD millions; the number of millions is recorded.)."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S05-data-and-ai-spend-2026.md",
+    "concept": "external_spend",
+    "proposed": "$3.8M",
+    "final": "3.8",
+    "confidence": 0.396,
+    "route": "review",
+    "reviewer_action": "corrected"
+   },
+   "version": "1.0",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F22",
+   "type": "fact",
+   "text": "Total data and AI spend: {F22}",
+   "value": 31.4,
+   "format": "usd_m1",
+   "unit": "$M",
+   "period": "2026 forecast",
+   "source_id": "S05",
+   "location": "Line 23",
+   "excerpt": "Total data and AI spend: $31.4M",
+   "confidence": {
+    "level": "medium",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.396, Line 23; reviewer action: corrected (Table heading states USD millions; the number of millions is recorded.)."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S05-data-and-ai-spend-2026.md",
+    "concept": "data_ai_spend_total",
+    "proposed": "$31.4M",
+    "final": "31.4",
+    "confidence": 0.396,
+    "route": "review",
+    "reviewer_action": "corrected"
+   },
+   "version": "1.0",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F23",
+   "type": "fact",
+   "text": "Paid claims: {F23}",
+   "value": 1240.0,
+   "format": "usd_m0",
+   "unit": "$M",
+   "period": "2026 forecast",
+   "source_id": "S06",
+   "location": "Line 15",
+   "excerpt": "Paid claims: $1,240M",
+   "confidence": {
+    "level": "medium",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.396, Line 15; reviewer action: corrected (Stated as $1,240M; the number of millions is recorded.)."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S06-claims-operations-kpis.md",
+    "concept": "paid_claims_annual",
+    "proposed": "$1,240M",
+    "final": "1240",
+    "confidence": 0.396,
+    "route": "review",
+    "reviewer_action": "corrected"
+   },
+   "version": "4.2",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F24",
+   "type": "fact",
+   "text": "Estimated claims leakage: {F24} of paid claims",
+   "value": 0.03,
+   "format": "pct1",
+   "unit": "%",
+   "period": "2026",
+   "source_id": "S06",
+   "location": "Line 16",
+   "excerpt": "Estimated claims leakage: 3.0%",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 16; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "6c17e6bb-8257-55b4-898b-fbc337612b89",
+    "step": 2,
+    "document": "S06-claims-operations-kpis.md",
+    "concept": "claims_leakage_rate",
+    "proposed": "3.0%",
+    "final": "3.0%",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "4.2",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F25",
+   "type": "fact",
+   "text": "Models in production: {F25}",
+   "value": 3.0,
+   "format": "int",
+   "unit": "models",
+   "period": "November 2026",
+   "source_id": "S07",
+   "location": "Line 16",
+   "excerpt": "Models in production: 3",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 16; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "04d06237-44bd-5783-b770-c84c3bef6a47",
+    "step": 2,
+    "document": "S07-model-risk-memo.md",
+    "concept": "models_in_production",
+    "proposed": "3",
+    "final": "3",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "1.1",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F26",
+   "type": "fact",
+   "text": "Production models with an independent validation: {F26}",
+   "value": 0.0,
+   "format": "int",
+   "unit": "models",
+   "period": "November 2026",
+   "source_id": "S07",
+   "location": "Line 17",
+   "excerpt": "Models with independent validation: 0",
+   "confidence": {
+    "level": "high",
+    "rationale": "Grounded in the document by Workflow Studio: measured confidence 0.99, Line 17; reviewer action: accepted with packet."
+   },
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "status": "approved",
+   "extracted": {
+    "run": "04d06237-44bd-5783-b770-c84c3bef6a47",
+    "step": 2,
+    "document": "S07-model-risk-memo.md",
+    "concept": "models_independently_validated",
+    "proposed": "0",
+    "final": "0",
+    "confidence": 0.99,
+    "route": "auto",
+    "reviewer_action": "accepted_with_packet"
+   },
+   "version": "1.1",
+   "reviewed_on": "2026-12-05"
+  },
+  {
+   "id": "F27",
+   "type": "fact",
+   "text": "Claims data roles: {F27} FTE",
+   "value": 22,
+   "format": "int",
+   "unit": "FTE",
+   "period": "30 September 2026",
+   "source_id": "S02",
+   "location": "Table 1, row Claims",
+   "excerpt": "| Claims | 22 | 3 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F28",
+   "type": "fact",
+   "text": "Underwriting data roles: {F28} FTE",
+   "value": 17,
+   "format": "int",
+   "unit": "FTE",
+   "period": "30 September 2026",
+   "source_id": "S02",
+   "location": "Table 1, row Underwriting",
+   "excerpt": "| Underwriting | 17 | 2 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F29",
+   "type": "fact",
+   "text": "Actuarial data roles: {F29} FTE",
+   "value": 19,
+   "format": "int",
+   "unit": "FTE",
+   "period": "30 September 2026",
+   "source_id": "S02",
+   "location": "Table 1, row Actuarial",
+   "excerpt": "| Actuarial | 19 | 0 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F30",
+   "type": "fact",
+   "text": "Finance data roles: {F30} FTE",
+   "value": 14,
+   "format": "int",
+   "unit": "FTE",
+   "period": "30 September 2026",
+   "source_id": "S02",
+   "location": "Table 1, row Finance",
+   "excerpt": "| Finance | 14 | 1 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F31",
+   "type": "fact",
+   "text": "Distribution data roles: {F31} FTE",
+   "value": 9,
+   "format": "int",
+   "unit": "FTE",
+   "period": "30 September 2026",
+   "source_id": "S02",
+   "location": "Table 1, row Distribution",
+   "excerpt": "| Distribution | 9 | 1 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Stated in the client document at the location given; checked by the quality reviewer."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F32",
+   "type": "fact",
+   "text": "Centralized center of excellence: speed to value score {F32}",
+   "value": 2.4,
+   "format": "dec1",
+   "unit": "score",
+   "period": "26 November 2026",
+   "source_id": "S08",
+   "location": "Table 4, row Centralized, speed",
+   "excerpt": "| Centralized center of excellence | 2.4 | 4.1 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Average of participants' scores in the RJL-run workshop; a record of opinion, not a measurement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F33",
+   "type": "fact",
+   "text": "Hybrid hub and spoke: speed to value score {F33}",
+   "value": 3.9,
+   "format": "dec1",
+   "unit": "score",
+   "period": "",
+   "source_id": "S08",
+   "location": "Table 4, row Hybrid, speed",
+   "excerpt": "| Hybrid hub and spoke | 3.9 | 3.8 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Average of participants' scores in the RJL-run workshop; a record of opinion, not a measurement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F34",
+   "type": "fact",
+   "text": "Federated: speed to value score {F34}",
+   "value": 3.2,
+   "format": "dec1",
+   "unit": "score",
+   "period": "",
+   "source_id": "S08",
+   "location": "Table 4, row Federated, speed",
+   "excerpt": "| Federated (current model, extended) | 3.2 | 1.9 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Average of participants' scores in the RJL-run workshop; a record of opinion, not a measurement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F35",
+   "type": "fact",
+   "text": "Managed service: speed to value score {F35}",
+   "value": 2.9,
+   "format": "dec1",
+   "unit": "score",
+   "period": "",
+   "source_id": "S08",
+   "location": "Table 4, row Managed service, speed",
+   "excerpt": "| Managed service | 2.9 | 2.6 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Average of participants' scores in the RJL-run workshop; a record of opinion, not a measurement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F36",
+   "type": "fact",
+   "text": "Centralized center of excellence: control and risk score {F36}",
+   "value": 4.1,
+   "format": "dec1",
+   "unit": "score",
+   "period": "",
+   "source_id": "S08",
+   "location": "Table 4, row Centralized, control",
+   "excerpt": "| Centralized center of excellence | 2.4 | 4.1 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Average of participants' scores in the RJL-run workshop; a record of opinion, not a measurement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F37",
+   "type": "fact",
+   "text": "Hybrid hub and spoke: control and risk score {F37}",
+   "value": 3.8,
+   "format": "dec1",
+   "unit": "score",
+   "period": "",
+   "source_id": "S08",
+   "location": "Table 4, row Hybrid, control",
+   "excerpt": "| Hybrid hub and spoke | 3.9 | 3.8 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Average of participants' scores in the RJL-run workshop; a record of opinion, not a measurement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F38",
+   "type": "fact",
+   "text": "Federated: control and risk score {F38}",
+   "value": 1.9,
+   "format": "dec1",
+   "unit": "score",
+   "period": "",
+   "source_id": "S08",
+   "location": "Table 4, row Federated, control",
+   "excerpt": "| Federated (current model, extended) | 3.2 | 1.9 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Average of participants' scores in the RJL-run workshop; a record of opinion, not a measurement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F39",
+   "type": "fact",
+   "text": "Managed service: control and risk score {F39}",
+   "value": 2.6,
+   "format": "dec1",
+   "unit": "score",
+   "period": "",
+   "source_id": "S08",
+   "location": "Table 4, row Managed service, control",
+   "excerpt": "| Managed service | 2.9 | 2.6 |",
+   "confidence": {
+    "level": "high",
+    "rationale": "Average of participants' scores in the RJL-run workshop; a record of opinion, not a measurement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "F40",
+   "type": "fact",
+   "text": "Claims leakage is about {F40} of paid claims (head of claims, interview)",
+   "value": 0.05,
+   "format": "pct0",
+   "unit": "%",
+   "period": "",
+   "source_id": "S01",
+   "location": "Interview 3, first point",
+   "excerpt": "- Leakage is the biggest prize the claims team sees for analytics. The head of claims put it at about 5% of paid claims, from experience rather than a study.",
+   "confidence": {
+    "level": "low",
+    "rationale": "Interviewee's estimate from experience, not a study."
+   },
+   "status": "rejected",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07",
+   "review_note": "Rejected: unstudied estimate; the internal audit estimate in S06 is used (conflict K02)."
+  },
+  {
+   "id": "H01",
+   "type": "hypothesis",
+   "text": "Unclear data ownership, not platform capability, is the main barrier to scaling AI",
+   "hypothesis": {
+    "test": "Compare quality attainment of owned and unowned domains; review pilot blockers in interviews",
+    "result": "supported",
+    "evidence": [
+     "N04",
+     "N05",
+     "F09"
+    ]
+   },
+   "confidence": {
+    "level": "high",
+    "rationale": "Result judged against the evidence listed."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "H02",
+   "type": "hypothesis",
+   "text": "A fully centralized model would deliver value faster than a hybrid model",
+   "hypothesis": {
+    "test": "Options workshop scores on speed to value",
+    "result": "not_supported",
+    "evidence": [
+     "F32",
+     "F33"
+    ]
+   },
+   "confidence": {
+    "level": "high",
+    "rationale": "Result judged against the evidence listed."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "H03",
+   "type": "hypothesis",
+   "text": "Duplicate data preparation takes a material share of distributed analysts' time",
+   "hypothesis": {
+    "test": "Interview estimates now; a time study in wave 1",
+    "result": "partly_supported",
+    "evidence": [
+     "A01"
+    ]
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Result judged against the evidence listed."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "H04",
+   "type": "hypothesis",
+   "text": "Gaps in model validation block AI from reaching production",
+   "hypothesis": {
+    "test": "Risk function memo on validation of production models",
+    "result": "supported",
+    "evidence": [
+     "F25",
+     "F26"
+    ]
+   },
+   "confidence": {
+    "level": "high",
+    "rationale": "Result judged against the evidence listed."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N01",
+   "type": "fact",
+   "text": "{N01} of data roles sit in business functions",
+   "value": 0.680672,
+   "format": "pct0",
+   "unit": "%",
+   "calculation": {
+    "calc": "F02 / F03",
+    "method": "Distributed roles divided by all data roles (HR counts)"
+   },
+   "confidence": {
+    "level": "high",
+    "rationale": "Reproducible calculation from approved facts; recomputed by the checker."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N04",
+   "type": "fact",
+   "text": "Owned domains meet {N04} of quality targets on average",
+   "value": 0.91,
+   "format": "pct0",
+   "unit": "%",
+   "calculation": {
+    "calc": "(F10 + F11 + F12 + F13 + F14) / 5",
+    "method": "Simple average of the owned critical domains"
+   },
+   "confidence": {
+    "level": "high",
+    "rationale": "Reproducible calculation from approved facts; recomputed by the checker."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N05",
+   "type": "fact",
+   "text": "Domains without an owner meet {N05} of quality targets on average",
+   "value": 0.64,
+   "format": "pct0",
+   "unit": "%",
+   "calculation": {
+    "calc": "(F15 + F16 + F17) / 3",
+    "method": "Simple average of the critical domains with no owner"
+   },
+   "confidence": {
+    "level": "high",
+    "rationale": "Reproducible calculation from approved facts; recomputed by the checker."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N07",
+   "type": "fact",
+   "text": "{N07} of data and AI spend sits in distributed teams",
+   "value": 0.324841,
+   "format": "pct0",
+   "unit": "%",
+   "calculation": {
+    "calc": "F20 / F22",
+    "method": "Distributed team cost divided by total spend"
+   },
+   "confidence": {
+    "level": "high",
+    "rationale": "Reproducible calculation from approved facts; recomputed by the checker."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N09",
+   "type": "fact",
+   "text": "Loaded cost per distributed data employee: {N09} a year",
+   "value": 0.137838,
+   "format": "usd_m2",
+   "unit": "$M",
+   "calculation": {
+    "calc": "F20 / F04",
+    "method": "Distributed team cost divided by the finance headcount (employees only, matching the cost base)"
+   },
+   "confidence": {
+    "level": "high",
+    "rationale": "Reproducible calculation from approved facts; recomputed by the checker."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N10",
+   "type": "analysis",
+   "text": "Duplicate preparation work removed: {N10} a year at run rate",
+   "value": 2.55,
+   "format": "usd_m2",
+   "unit": "$M",
+   "calculation": {
+    "calc": "F04 * A01 * N09",
+    "method": "Employees times the duplicate share of their time times loaded cost"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Rests on assumption A01, an interview estimate not yet measured."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N11",
+   "type": "analysis",
+   "text": "Claims leakage reduced: {N11} a year at run rate",
+   "value": 3.72,
+   "format": "usd_m2",
+   "unit": "$M",
+   "calculation": {
+    "calc": "F23 * F24 * A02",
+    "method": "Paid claims times the leakage rate times the share removed"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Rests on assumption A02, a planning judgement."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N12",
+   "type": "analysis",
+   "text": "External services spend reduced: {N12} a year at run rate",
+   "value": 1.52,
+   "format": "usd_m2",
+   "unit": "$M",
+   "calculation": {
+    "calc": "F21 * A03",
+    "method": "External spend times the reduction share"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Rests on assumption A03."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N13",
+   "type": "analysis",
+   "text": "Annual benefit at run rate: {N13}",
+   "value": 7.79,
+   "format": "usd_m2",
+   "unit": "$M",
+   "calculation": {
+    "calc": "N10 + N11 + N12",
+    "method": "Sum of the three benefit lines"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Sum of estimates built on assumptions."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N14",
+   "type": "analysis",
+   "text": "Benefit over three years: {N14}",
+   "value": 14.4115,
+   "format": "usd_m1",
+   "unit": "$M",
+   "calculation": {
+    "calc": "N13 * A08",
+    "method": "Run-rate benefit times the ramp factor"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Rests on the ramp assumption A08."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N15",
+   "type": "analysis",
+   "text": "One-time change cost: {N15}",
+   "value": 6.5,
+   "format": "usd_m1",
+   "unit": "$M",
+   "calculation": {
+    "calc": "A04 + A05",
+    "method": "Platform consolidation plus operating model change"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Planning estimates, not quotes."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N16",
+   "type": "analysis",
+   "text": "New hub roles over three years: {N16}",
+   "value": 4.05,
+   "format": "usd_m1",
+   "unit": "$M",
+   "calculation": {
+    "calc": "A06 * A07 * 3",
+    "method": "Roles times loaded cost times years"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Planning estimates."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N17",
+   "type": "analysis",
+   "text": "Net value over three years: {N17}",
+   "value": 3.8615,
+   "format": "usd_m1",
+   "unit": "$M",
+   "calculation": {
+    "calc": "N14 - N15 - N16",
+    "method": "Benefits less one-time and role costs"
+   },
+   "confidence": {
+    "level": "low",
+    "rationale": "Net of several assumptions; the range in the workbook scenarios is wide."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N20",
+   "type": "analysis",
+   "text": "Duplicate work removed over three years: {N20}",
+   "value": 4.7175,
+   "format": "usd_m1",
+   "unit": "$M",
+   "calculation": {
+    "calc": "N10 * A08",
+    "method": "Run-rate benefit times the ramp factor"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Rests on A01 and A08."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N21",
+   "type": "analysis",
+   "text": "Claims leakage reduced over three years: {N21}",
+   "value": 6.882,
+   "format": "usd_m1",
+   "unit": "$M",
+   "calculation": {
+    "calc": "N11 * A08",
+    "method": "Run-rate benefit times the ramp factor"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Rests on A02 and A08."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N22",
+   "type": "analysis",
+   "text": "External spend reduced over three years: {N22}",
+   "value": 2.812,
+   "format": "usd_m1",
+   "unit": "$M",
+   "calculation": {
+    "calc": "N12 * A08",
+    "method": "Run-rate benefit times the ramp factor"
+   },
+   "confidence": {
+    "level": "medium",
+    "rationale": "Rests on A03 and A08."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N31",
+   "type": "analysis",
+   "text": "AI is not scaling: {F06} of {F05} use cases are in production, and only {F09} of {F08} data domains have a named owner",
+   "basis": [
+    "F05",
+    "F06",
+    "F08",
+    "F09"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N32",
+   "type": "analysis",
+   "text": "Ownership matters: domains with a named owner meet {N04} of their quality targets on average, against {N05} for domains without one",
+   "basis": [
+    "N04",
+    "N05"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N33",
+   "type": "analysis",
+   "text": "{N01} of data roles sit in business functions, where analysts report repeating each other's data preparation",
+   "basis": [
+    "N01",
+    "H03"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N34",
+   "type": "analysis",
+   "text": "No production model has an independent validation ({F26} of {F25}), so validation has to come before scale",
+   "basis": [
+    "F25",
+    "F26"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N35",
+   "type": "analysis",
+   "text": "The example value model returns a net {N17} over three years; it is an estimate built on stated assumptions",
+   "basis": [
+    "N17"
+   ],
+   "confidence": {
+    "level": "low",
+    "rationale": "Net of several assumptions."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N40",
+   "type": "analysis",
+   "text": "We tested the main hypotheses against Corvane's own records before recommending a model",
+   "basis": [
+    "H01",
+    "H02",
+    "H03",
+    "H04"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N41",
+   "type": "analysis",
+   "text": "AI is not scaling at Corvane: few use cases reach production and most data domains have no owner",
+   "basis": [
+    "F05",
+    "F06",
+    "F08",
+    "F09"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N43",
+   "type": "analysis",
+   "text": "Pilots stall on data ownership and model validation, not on platform capability",
+   "basis": [
+    "H01",
+    "H04"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N44",
+   "type": "analysis",
+   "text": "{N01} of Corvane's data roles sit in business functions, outside the central data team",
+   "basis": [
+    "N01"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N45",
+   "type": "analysis",
+   "text": "Each business function hires its own analysts, so the same data is prepared more than once",
+   "basis": [
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "H03"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N46",
+   "type": "analysis",
+   "text": "Domains with a named owner meet {N04} of their quality targets on average, against {N05} without one",
+   "basis": [
+    "N04",
+    "N05"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N47",
+   "type": "analysis",
+   "text": "Naming owners for the unowned domains is the first fix the evidence supports",
+   "basis": [
+    "N04",
+    "N05",
+    "H01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N48",
+   "type": "analysis",
+   "text": "Corvane spends {F22} a year on data and AI, and {N07} of it sits in distributed teams",
+   "basis": [
+    "F22",
+    "N07"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N49",
+   "type": "analysis",
+   "text": "External services and duplicated team effort are where a hub can save money first",
+   "basis": [
+    "F21",
+    "N07",
+    "H03"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N50",
+   "type": "analysis",
+   "text": "A shared feature store would cut duplicate preparation further",
+   "basis": [
+    "H03"
+   ],
+   "confidence": {
+    "level": "low",
+    "rationale": "Idea from a workshop discussion; no evidence yet."
+   },
+   "status": "draft",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N51",
+   "type": "analysis",
+   "text": "Distributed teams cost more than the central team",
+   "basis": [
+    "F19",
+    "F20"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "Finance cost excludes contractors booked as external services."
+   },
+   "status": "challenged",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07",
+   "review_note": "Challenged: contractor cost sits in external services, so the comparison is not like for like."
+  },
+  {
+   "id": "N52",
+   "type": "analysis",
+   "text": "The hybrid hub and spoke model scored best on both speed to value and control in the options workshop",
+   "basis": [
+    "F33",
+    "F37"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Workshop scores record participants' views; the result is consistent with the evidence on ownership and validation."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N53",
+   "type": "analysis",
+   "text": "The example value model returns a net {N17} over three years, mostly from lower claims leakage",
+   "basis": [
+    "N17",
+    "N21"
+   ],
+   "confidence": {
+    "level": "low",
+    "rationale": "Net of several assumptions."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N54",
+   "type": "analysis",
+   "text": "The value model rests on stated assumptions, each with an owner and a test in wave 1",
+   "basis": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "N55",
+   "type": "analysis",
+   "text": "What could change the answer: data conflicts, the main risks and the open questions",
+   "basis": [
+    "F02",
+    "F04"
+   ],
+   "confidence": {
+    "level": "high",
+    "rationale": "Interpretation of the approved evidence it rests on."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R00",
+   "type": "recommendation",
+   "text": "Corvane should move to a hybrid hub and spoke data and AI operating model, starting with data ownership and model validation",
+   "basis": [
+    "N31",
+    "N32",
+    "N34",
+    "R01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R01",
+   "type": "recommendation",
+   "text": "Recommended: a hybrid hub and spoke model, where the hub owns shared foundations and the spokes own delivery",
+   "basis": [
+    "N52",
+    "H01",
+    "H04",
+    "N01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R10",
+   "type": "recommendation",
+   "text": "Runs the data platform, tooling and shared data products",
+   "basis": [
+    "R01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R11",
+   "type": "recommendation",
+   "text": "Use the shared platform; no separate tooling",
+   "basis": [
+    "R01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R12",
+   "type": "recommendation",
+   "text": "Sets ownership standards and tracks quality targets",
+   "basis": [
+    "R01",
+    "N46"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R13",
+   "type": "recommendation",
+   "text": "Each domain has a named business owner accountable for quality",
+   "basis": [
+    "R01",
+    "N46"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R14",
+   "type": "recommendation",
+   "text": "Provides delivery patterns and engineering for shared use cases",
+   "basis": [
+    "R01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R15",
+   "type": "recommendation",
+   "text": "Own their use cases, each with a named business owner and a value case",
+   "basis": [
+    "R01",
+    "F07"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R16",
+   "type": "recommendation",
+   "text": "Independent model validation, separate from the people who build models",
+   "basis": [
+    "R01",
+    "N34"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R17",
+   "type": "recommendation",
+   "text": "Submit every model for validation before production",
+   "basis": [
+    "R01",
+    "N34"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R18",
+   "type": "recommendation",
+   "text": "Data, AI and risk standards, approved by a governance council",
+   "basis": [
+    "R01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R19",
+   "type": "recommendation",
+   "text": "Apply the standards; propose changes through the council",
+   "basis": [
+    "R01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R20",
+   "type": "recommendation",
+   "text": "Name owners for all {F08} data domains and set quality targets for their critical data elements",
+   "basis": [
+    "N47"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R21",
+   "type": "recommendation",
+   "text": "Stand up the hub and the independent model validation team; validate the {F25} production models",
+   "basis": [
+    "N34"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R22",
+   "type": "recommendation",
+   "text": "Measure duplicate preparation time in claims and underwriting to test assumption A01",
+   "basis": [
+    "A01",
+    "U01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R23",
+   "type": "recommendation",
+   "text": "Move pilots that have a named owner and a value case into production through the spokes",
+   "basis": [
+    "N31"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R24",
+   "type": "recommendation",
+   "text": "Consolidate data platforms and bring external services work into the hub",
+   "basis": [
+    "N49",
+    "A03"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R25",
+   "type": "recommendation",
+   "text": "Run leakage analytics in claims and track leakage against the internal audit baseline",
+   "basis": [
+    "N21",
+    "F24"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R26",
+   "type": "recommendation",
+   "text": "Review the operating model against its KPIs and adjust the spoke boundaries",
+   "basis": [
+    "R01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R30",
+   "type": "recommendation",
+   "text": "Approve the hybrid hub and spoke model as Corvane's target data and AI operating model",
+   "basis": [
+    "R01"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R31",
+   "type": "recommendation",
+   "text": "Release wave 1 funding of {N15} one-time, an example estimate to confirm in the business case",
+   "basis": [
+    "N15"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R32",
+   "type": "recommendation",
+   "text": "Name the hub lead and the independent model validation lead",
+   "basis": [
+    "R21"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R33",
+   "type": "recommendation",
+   "text": "First 30 days: appoint the hub lead and confirm the list of domain owners",
+   "basis": [
+    "R20"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R34",
+   "type": "recommendation",
+   "text": "By day 60: start the duplicate preparation time study and complete the model inventory",
+   "basis": [
+    "R22",
+    "R21"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R35",
+   "type": "recommendation",
+   "text": "By day 90: the validation process is approved by the risk and compliance reviewer, and the first owned domains report quality",
+   "basis": [
+    "R21",
+    "R20"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R40",
+   "type": "recommendation",
+   "text": "Start with ownership and model validation in wave 1, then scale delivery through the spokes",
+   "basis": [
+    "R20",
+    "R21",
+    "N43"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "R41",
+   "type": "recommendation",
+   "text": "Decisions requested from the executive committee, and the first 90 days",
+   "basis": [
+    "R30",
+    "R31",
+    "R32"
+   ],
+   "confidence": {
+    "level": "medium",
+    "rationale": "RJL judgement on the approved evidence it rests on; the client decides."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "reviewed_on": "2026-12-07"
+  },
+  {
+   "id": "U01",
+   "type": "unknown",
+   "text": "Time analysts actually spend on duplicate data preparation has not been measured",
+   "basis": [],
+   "confidence": {
+    "level": "low",
+    "rationale": "No measurement exists; assumption A01 stands in until the wave 1 time study."
+   },
+   "status": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "reviewed_on": "2026-12-07"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "K02",
+   "claims": [
+    "F40",
+    "F24"
+   ],
+   "description": "The head of claims' interview estimate of leakage differs from the internal audit estimate.",
+   "resolution": "The internal audit estimate (S06) is used; the interview figure is rejected as unstudied.",
+   "status": "resolved",
+   "owner": "Engagement lead"
+  },
+  {
+   "id": "K01",
+   "claims": [
+    "F02",
+    "F04"
+   ],
+   "description": "Documents disagree on distributed data roles FTE: {F02} in S02 and {F04} in S05.",
+   "resolution": "HR counts contractors as data roles and finance books them under external services. The HR count is used for capacity and the finance count for cost per employee.",
+   "status": "resolved",
+   "owner": "Engagement lead"
+  }
+ ],
+ "approvals": [
+  {
+   "gate": "analysis_plan",
+   "decision": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "on": "2026-11-23",
+   "note": "Analysis plan approved. Conflict on distributed FTE recorded (HR includes contractors, finance does not).",
+   "record": "Workflow Studio run 6c17e6bb-8257-55b4-898b-fbc337612b89"
+  },
+  {
+   "gate": "analysis_plan",
+   "decision": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "on": "2026-11-27",
+   "note": "Interview notes, risk memo, workshop output and planning assumptions admitted.",
+   "record": "Workflow Studio run 04d06237-44bd-5783-b770-c84c3bef6a47"
+  },
+  {
+   "gate": "storyline",
+   "decision": "approved",
+   "reviewer": {
+    "role": "Engagement partner",
+    "handle": "ex-partner-01"
+   },
+   "on": "2026-12-07",
+   "note": "Storyline approved with the claim decisions recorded in the approved register.",
+   "record": "Workflow Studio run 9b9f0f6b-b71c-532d-8ab5-44aef7c9c7c4"
+  },
+  {
+   "gate": "final_release",
+   "decision": "approved",
+   "reviewer": {
+    "role": "Quality reviewer",
+    "handle": "ex-quality-01"
+   },
+   "on": "2026-12-14",
+   "note": "First approval: Quality review complete; check report has no failures.",
+   "record": "Workflow Studio run 35593fdc-3b2a-565d-82a5-98258bc60f46"
+  },
+  {
+   "gate": "final_release",
+   "decision": "approved",
+   "reviewer": {
+    "role": "Risk and compliance reviewer",
+    "handle": "ex-riskcomp-01"
+   },
+   "on": "2026-12-14",
+   "note": "Named second approval: Example labelling and sharing restrictions verified.",
+   "record": "Workflow Studio run 35593fdc-3b2a-565d-82a5-98258bc60f46"
+  }
+ ],
+ "slides": [
+  {
+   "id": "s1",
+   "archetype": "cover"
+  },
+  {
+   "id": "s2",
+   "archetype": "exec_summary",
+   "eyebrow": "THE ANSWER FIRST",
+   "title": "R00",
+   "points": [
+    "N31",
+    "N32",
+    "N33",
+    "N34",
+    "N35"
+   ]
+  },
+  {
+   "id": "s3",
+   "archetype": "issue_tree",
+   "eyebrow": "HOW WE APPROACHED THE QUESTION",
+   "title": "N40"
+  },
+  {
+   "id": "s4",
+   "archetype": "kpi",
+   "eyebrow": "WHERE CORVANE STANDS",
+   "title": "N41",
+   "tiles": [
+    {
+     "claim": "F06",
+     "label": "AI use cases in production, of {F05} in the inventory"
+    },
+    {
+     "claim": "F09",
+     "label": "data domains with a named owner, of {F08}"
+    },
+    {
+     "claim": "F26",
+     "label": "production models with an independent validation, of {F25}"
+    },
+    {
+     "claim": "F22",
+     "label": "annual data and AI spend, 2026 forecast"
+    }
+   ],
+   "takeaways": [
+    "N43"
+   ]
+  },
+  {
+   "id": "s5",
+   "archetype": "column",
+   "eyebrow": "WHERE THE DATA PEOPLE ARE",
+   "title": "N44",
+   "series_name": "Data and analytics FTE",
+   "unit_label": "Data and analytics FTE by function, 30 September 2026",
+   "points": [
+    {
+     "label": "Central data team",
+     "claim": "F01"
+    },
+    {
+     "label": "Claims",
+     "claim": "F27"
+    },
+    {
+     "label": "Actuarial",
+     "claim": "F29"
+    },
+    {
+     "label": "Underwriting",
+     "claim": "F28"
+    },
+    {
+     "label": "Finance",
+     "claim": "F30"
+    },
+    {
+     "label": "Distribution",
+     "claim": "F31"
+    }
+   ],
+   "highlight": [
+    "Central data team"
+   ],
+   "takeaways": [
+    "N45"
+   ],
+   "conflicts": [
+    "K01"
+   ]
+  },
+  {
+   "id": "s6",
+   "archetype": "bar",
+   "eyebrow": "OWNERSHIP AND QUALITY",
+   "title": "N46",
+   "series_name": "Quality targets met",
+   "unit_label": "Share of critical data element checks meeting target, third quarter 2026",
+   "points": [
+    {
+     "label": "Policy",
+     "claim": "F10"
+    },
+    {
+     "label": "Billing",
+     "claim": "F12"
+    },
+    {
+     "label": "Claims",
+     "claim": "F11"
+    },
+    {
+     "label": "Product",
+     "claim": "F14"
+    },
+    {
+     "label": "Underwriting risk",
+     "claim": "F13"
+    },
+    {
+     "label": "Reinsurance",
+     "claim": "F17"
+    },
+    {
+     "label": "Customer",
+     "claim": "F15"
+    },
+    {
+     "label": "Agent and broker",
+     "claim": "F16"
+    }
+   ],
+   "highlight": [
+    "Policy",
+    "Billing",
+    "Claims",
+    "Product",
+    "Underwriting risk"
+   ],
+   "legend": [
+    "Named owner",
+    "No named owner"
+   ],
+   "takeaways": [
+    "N47",
+    "H01"
+   ]
+  },
+  {
+   "id": "s7",
+   "archetype": "waterfall",
+   "eyebrow": "WHAT IT COSTS TODAY",
+   "title": "N48",
+   "unit_label": "Data and AI spend by category, 2026 forecast, $M",
+   "steps": [
+    {
+     "label": "Platform and licences",
+     "claim": "F18"
+    },
+    {
+     "label": "Central data team",
+     "claim": "F19"
+    },
+    {
+     "label": "Distributed teams",
+     "claim": "F20"
+    },
+    {
+     "label": "External services",
+     "claim": "F21"
+    },
+    {
+     "label": "Total",
+     "claim": "F22",
+     "total": true
+    }
+   ],
+   "highlight": [
+    "Distributed teams"
+   ],
+   "takeaways": [
+    "N49"
+   ]
+  },
+  {
+   "id": "s8",
+   "archetype": "matrix",
+   "eyebrow": "OPTIONS",
+   "title": "N52",
+   "x_label": "Speed to value (average workshop score)",
+   "y_label": "Control and risk (average workshop score)",
+   "items": [
+    {
+     "label": "Centralized center of excellence",
+     "x": "F32",
+     "y": "F36"
+    },
+    {
+     "label": "Hybrid hub and spoke",
+     "x": "F33",
+     "y": "F37",
+     "highlight": true
+    },
+    {
+     "label": "Federated (extended)",
+     "x": "F34",
+     "y": "F38"
+    },
+    {
+     "label": "Managed service",
+     "x": "F35",
+     "y": "F39"
+    }
+   ],
+   "takeaways": [
+    "H02"
+   ]
+  },
+  {
+   "id": "s9",
+   "archetype": "table",
+   "eyebrow": "RECOMMENDATION",
+   "title": "R01",
+   "columns": [
+    "Capability",
+    "Hub (central)",
+    "Spokes (claims, underwriting, actuarial, finance)"
+   ],
+   "rows": [
+    {
+     "label": "Data platform",
+     "cells": [
+      "R10",
+      "R11"
+     ]
+    },
+    {
+     "label": "Data ownership",
+     "cells": [
+      "R12",
+      "R13"
+     ]
+    },
+    {
+     "label": "Use-case delivery",
+     "cells": [
+      "R14",
+      "R15"
+     ]
+    },
+    {
+     "label": "Model validation",
+     "cells": [
+      "R16",
+      "R17"
+     ]
+    },
+    {
+     "label": "Standards",
+     "cells": [
+      "R18",
+      "R19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "archetype": "waterfall",
+   "eyebrow": "VALUE MODEL (EXAMPLE ESTIMATE)",
+   "title": "N53",
+   "unit_label": "Three-year value, example estimate, $M",
+   "range_claim": "N17",
+   "steps": [
+    {
+     "label": "Duplicate work removed",
+     "claim": "N20"
+    },
+    {
+     "label": "Claims leakage reduced",
+     "claim": "N21"
+    },
+    {
+     "label": "External spend reduced",
+     "claim": "N22"
+    },
+    {
+     "label": "One-time change cost",
+     "claim": "N15",
+     "negate": true
+    },
+    {
+     "label": "New hub roles",
+     "claim": "N16",
+     "negate": true
+    },
+    {
+     "label": "Net value",
+     "claim": "N17",
+     "total": true
+    }
+   ],
+   "highlight": [
+    "Claims leakage reduced"
+   ],
+   "takeaways": [
+    "N35"
+   ]
+  },
+  {
+   "id": "s11",
+   "archetype": "assumptions",
+   "eyebrow": "ASSUMPTIONS",
+   "title": "N54",
+   "items": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+   ]
+  },
+  {
+   "id": "s12",
+   "archetype": "roadmap",
+   "eyebrow": "ROADMAP",
+   "title": "R40",
+   "waves": [
+    {
+     "name": "Wave 1",
+     "timing": "Months 0 to 6",
+     "items": [
+      "R20",
+      "R21",
+      "R22"
+     ]
+    },
+    {
+     "name": "Wave 2",
+     "timing": "Months 6 to 18",
+     "items": [
+      "R23",
+      "R24"
+     ]
+    },
+    {
+     "name": "Wave 3",
+     "timing": "Months 18 to 36",
+     "items": [
+      "R25",
+      "R26"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "archetype": "risks",
+   "eyebrow": "WHAT COULD CHANGE THE ANSWER",
+   "title": "N55",
+   "conflicts": [
+    "K01",
+    "K02"
+   ],
+   "risks": [
+    "RK1",
+    "RK2",
+    "RK3"
+   ],
+   "questions": [
+    "Q1",
+    "Q2"
+   ],
+   "unknowns": [
+    "U01"
+   ]
+  },
+  {
+   "id": "s14",
+   "archetype": "next_steps",
+   "eyebrow": "DECISIONS AND NEXT STEPS",
+   "title": "R41",
+   "decisions": [
+    "R30",
+    "R31",
+    "R32"
+   ],
+   "actions": [
+    "R33",
+    "R34",
+    "R35"
+   ]
+  }
+ ],
+ "issue_tree": {
+  "question": "Where should Corvane start its data and AI operating-model change, and what will it cost and return?",
+  "branches": [
+   {
+    "id": "B1",
+    "text": "What stops data and AI from scaling today?",
+    "hypotheses": [
+     "H01",
+     "H04"
+    ]
+   },
+   {
+    "id": "B2",
+    "text": "Where is capacity lost today?",
+    "hypotheses": [
+     "H03"
+    ]
+   },
+   {
+    "id": "B3",
+    "text": "Which operating model fits Corvane?",
+    "hypotheses": [
+     "H02"
+    ]
+   },
+   {
+    "id": "B4",
+    "text": "What will the change cost and return?",
+    "hypotheses": []
+   }
+  ]
+ },
+ "risks": [
+  {
+   "id": "RK1",
+   "text": "Domain owners are named but not given time or authority",
+   "owner": "Chief Operating Officer",
+   "mitigation": "Ownership written into role objectives; the hub reports quality targets monthly",
+   "claims": [
+    "R20"
+   ]
+  },
+  {
+   "id": "RK2",
+   "text": "Hub hiring is slower than planned, which delays model validation",
+   "owner": "Chief Data Officer",
+   "mitigation": "Interim independent validation under the risk function",
+   "claims": [
+    "R21"
+   ]
+  },
+  {
+   "id": "RK3",
+   "text": "Benefits rest on assumptions not yet measured",
+   "owner": "Engagement partner",
+   "mitigation": "Wave 1 tests the assumptions that move the result most before wave 2 funding",
+   "dependency": "Time study and leakage baseline",
+   "claims": [
+    "N17"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "Q1",
+   "text": "Which unowned domain comes first: customer, or agent and broker?",
+   "owner": "Chief Operating Officer",
+   "due": "January 2027"
+  },
+  {
+   "id": "Q2",
+   "text": "Does finance book contractor cost under external services in every function?",
+   "owner": "Finance business partner",
+   "due": "January 2027"
+  }
+ ],
+ "allowed_literals": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "6",
+  "18",
+  "30",
+  "36",
+  "60",
+  "90"
+ ]
+}

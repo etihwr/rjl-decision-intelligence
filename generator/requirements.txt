@@ -1,0 +1,9 @@
+# Pinned versions the prototype was built and tested with (Python 3.13). Hashes to be added with the
+# repository's lock file (backlog). PyMuPDF is deliberately absent (AGPL).
+python-pptx==1.0.2
+openpyxl==3.1.5
+jsonschema==4.26.0
+pillow==13.0.0
+lxml==6.1.3
+# tests only
+pytest==9.1.1
