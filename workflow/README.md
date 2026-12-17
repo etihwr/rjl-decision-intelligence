@@ -1,7 +1,11 @@
 # Workflow Studio engagement template (prototype)
 
-Files here are in Workflow Studio's own definition format (`src/lib/workflow-contract.ts`, read only). Nothing has
-been loaded into a live workspace. Rebuild with `python -I build_definitions.py` (it also writes
+Files here are in Workflow Studio's own definition format (`src/lib/workflow-contract.ts`, read only). They pass its
+zod contract with nothing dropped, and Workflow Studio branch `di-template-1217` (WS-251) bundles copies of them as three
+built-in templates under "Decision Intelligence engagement (three linked workflows)", tested there in
+`tests/decision-intelligence-templates.test.ts`. After rebuilding, copy the three files to Workflow Studio's
+`src/lib/decision-intelligence/` unchanged and keep the titles (the adapter finds each gate by the title prefix).
+Nothing has been loaded into a live workspace. Rebuild with `python -I build_definitions.py` (it also writes
 `evidence-vocabulary.json` usage into each definition; the vocabulary itself is built by `../ontology/build_ontology.py`).
 
 ## Why three workflows

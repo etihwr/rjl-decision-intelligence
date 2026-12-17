@@ -1,7 +1,8 @@
 """Structural checks of the engagement template and the evidence ontology against the formats they target.
 
 Mirrors the main constraints of Workflow Studio's definition contract (src/lib/workflow-contract.ts, read only) and
-Ontology Studio's Knowledge JSON import (dist/vocabulary.js). The real zod validation is a backlog item.
+Ontology Studio's Knowledge JSON import (dist/vocabulary.js). The real zod validation runs in Workflow Studio's own
+tests (tests/decision-intelligence-templates.test.ts there), on copies of these files bundled as built-in templates.
 """
 import glob
 import json
@@ -48,6 +49,16 @@ def test_definition_contract(path):
             for slot in t["slots"]:
                 assert "{{%d}}" % slot["n"] in t["text"] and 1 <= slot["step"] <= 7
     assert d["steps"][-1]["kind"] == "review"
+
+
+def test_the_three_workflows_name_their_links_and_keep_their_title_prefixes():
+    # The adapter finds each gate by title prefix (GATE_BY_WORKFLOW), and each purpose says which workflow follows.
+    titles = [load(p)["title"] for p in DEFS]
+    assert [t.split(":")[0] for t in titles] == ["Decision Intelligence 1", "Decision Intelligence 2", "Decision Intelligence 3"]
+    purposes = [load(p)["purpose"] for p in DEFS]
+    assert "First of three linked workflows" in purposes[0] and "Decision Intelligence 2" in purposes[0]
+    assert "Second of three linked workflows" in purposes[1] and "Decision Intelligence 1" in purposes[1] and "Decision Intelligence 3" in purposes[1]
+    assert "Third of three linked workflows" in purposes[2] and "Decision Intelligence 2" in purposes[2]
 
 
 def test_extraction_covers_the_evidence_register_fields():
