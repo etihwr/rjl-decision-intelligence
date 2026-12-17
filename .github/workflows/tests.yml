@@ -14,3 +14,4 @@ jobs:
           python-version: "3.12"
       - run: pip install -r generator/requirements.txt pytest
       - run: python -m pytest -q generator/tests
+      - run: python -I generator/tests/golden.py --check

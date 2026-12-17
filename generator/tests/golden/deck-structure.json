@@ -1,0 +1,616 @@
+{
+ "slide_count": 14,
+ "slide_width": 12192000,
+ "slide_height": 6858000,
+ "slides": [
+  {
+   "slide": 1,
+   "layout": "RJL Cover",
+   "title": "Data and AI operating model: where to start",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Picture 2",
+    "Subtitle",
+    "Question",
+    "Date",
+    "Pack status",
+    "Pack status text"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 2,
+   "layout": "RJL Light",
+   "title": "Corvane should move to a hybrid hub and spoke data and AI operating model, starting with data ownership and model validation",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Point 1 background",
+    "Point 1 number",
+    "Point 1",
+    "Point 2 background",
+    "Point 2 number",
+    "Point 2",
+    "Point 3 background",
+    "Point 3 number",
+    "Point 3",
+    "Point 4 background",
+    "Point 4 number",
+    "Point 4",
+    "Point 5 background",
+    "Point 5 number",
+    "Point 5",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 3,
+   "layout": "RJL Light",
+   "title": "We tested the main hypotheses against Corvane's own records before recommending a model",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Question",
+    "Question text",
+    "Connector 29",
+    "Branch B1",
+    "Branch B1 text",
+    "Branch B1 hypotheses",
+    "Connector 33",
+    "Branch B2",
+    "Branch B2 text",
+    "Branch B2 hypotheses",
+    "Connector 37",
+    "Branch B3",
+    "Branch B3 text",
+    "Branch B3 hypotheses",
+    "Connector 41",
+    "Branch B4",
+    "Branch B4 text",
+    "Branch B4 hypotheses",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 4,
+   "layout": "RJL Light",
+   "title": "AI is not scaling at Corvane: few use cases reach production and most data domains have no owner",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Tile 1",
+    "Tile 1 value",
+    "Tile 1 label",
+    "Tile 2",
+    "Tile 2 value",
+    "Tile 2 label",
+    "Tile 3",
+    "Tile 3 value",
+    "Tile 3 label",
+    "Tile 4",
+    "Tile 4 value",
+    "Tile 4 label",
+    "Takeaway panel",
+    "Takeaways",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 5,
+   "layout": "RJL Light",
+   "title": "68% of Corvane's data roles sit in business functions, outside the central data team",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Chart label",
+    "Chart 28",
+    "Takeaway panel",
+    "Takeaways",
+    "Sources"
+   ],
+   "charts": [
+    {
+     "type": "COLUMN_CLUSTERED",
+     "series": [
+      {
+       "name": "Data and analytics FTE",
+       "points": 6
+      }
+     ],
+     "categories": [
+      "Central data team",
+      "Claims",
+      "Actuarial",
+      "Underwriting",
+      "Finance",
+      "Distribution"
+     ],
+     "has_alt_text": true
+    }
+   ],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 6,
+   "layout": "RJL Light",
+   "title": "Domains with a named owner meet 91% of their quality targets on average, against 64% without one",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Chart label",
+    "Chart 28",
+    "Legend key 1",
+    "Legend 1",
+    "Legend key 2",
+    "Legend 2",
+    "Takeaway panel",
+    "Takeaways",
+    "Sources"
+   ],
+   "charts": [
+    {
+     "type": "BAR_CLUSTERED",
+     "series": [
+      {
+       "name": "Quality targets met",
+       "points": 8
+      }
+     ],
+     "categories": [
+      "Policy",
+      "Billing",
+      "Claims",
+      "Product",
+      "Underwriting risk",
+      "Reinsurance",
+      "Customer",
+      "Agent and broker"
+     ],
+     "has_alt_text": true
+    }
+   ],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 7,
+   "layout": "RJL Light",
+   "title": "Corvane spends $31.4M a year on data and AI, and 32% of it sits in distributed teams",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Chart label",
+    "Chart 28",
+    "Takeaway panel",
+    "Takeaways",
+    "Sources"
+   ],
+   "charts": [
+    {
+     "type": "COLUMN_STACKED",
+     "series": [
+      {
+       "name": "Base",
+       "points": 5
+      },
+      {
+       "name": "Increase",
+       "points": 5
+      },
+      {
+       "name": "Decrease",
+       "points": 5
+      },
+      {
+       "name": "Total",
+       "points": 5
+      }
+     ],
+     "categories": [
+      "Platform and licences",
+      "Central data team",
+      "Distributed teams",
+      "External services",
+      "Total"
+     ],
+     "has_alt_text": true
+    }
+   ],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 8,
+   "layout": "RJL Light",
+   "title": "The hybrid hub and spoke model scored best on both speed to value and control in the options workshop",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Plot area",
+    "Connector 28",
+    "Connector 29",
+    "X axis label",
+    "Y axis label",
+    "X low",
+    "X high",
+    "Y low",
+    "Y high",
+    "Point Centralized center of excellence",
+    "Label Centralized center of excellence",
+    "Point Hybrid hub and spoke",
+    "Label Hybrid hub and spoke",
+    "Point Federated (extended)",
+    "Label Federated (extended)",
+    "Point Managed service",
+    "Label Managed service",
+    "Takeaway panel",
+    "Takeaways",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 9,
+   "layout": "RJL Light",
+   "title": "Recommended: a hybrid hub and spoke model, where the hub owns shared foundations and the spokes own delivery",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Recommendation table",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [
+    {
+     "rows": 6,
+     "columns": 3
+    }
+   ],
+   "has_notes": true
+  },
+  {
+   "slide": 10,
+   "layout": "RJL Light",
+   "title": "The example value model returns a net $3.9M over three years, mostly from lower claims leakage",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Chart label",
+    "Chart 28",
+    "Value range",
+    "Takeaway panel",
+    "Takeaways",
+    "Sources"
+   ],
+   "charts": [
+    {
+     "type": "COLUMN_STACKED",
+     "series": [
+      {
+       "name": "Base",
+       "points": 6
+      },
+      {
+       "name": "Increase",
+       "points": 6
+      },
+      {
+       "name": "Decrease",
+       "points": 6
+      },
+      {
+       "name": "Total",
+       "points": 6
+      }
+     ],
+     "categories": [
+      "Duplicate work removed",
+      "Claims leakage reduced",
+      "External spend reduced",
+      "One-time change cost",
+      "New hub roles",
+      "Net value"
+     ],
+     "has_alt_text": true
+    }
+   ],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 11,
+   "layout": "RJL Light",
+   "title": "The value model rests on stated assumptions, each with an owner and a test in wave 1",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Assumption A01",
+    "Assumption A01 text",
+    "Assumption A02",
+    "Assumption A02 text",
+    "Assumption A03",
+    "Assumption A03 text",
+    "Assumption A04",
+    "Assumption A04 text",
+    "Assumption A05",
+    "Assumption A05 text",
+    "Assumption A06",
+    "Assumption A06 text",
+    "Assumption A07",
+    "Assumption A07 text",
+    "Assumption A08",
+    "Assumption A08 text",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 12,
+   "layout": "RJL Light",
+   "title": "Start with ownership and model validation in wave 1, then scale delivery through the spokes",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Wave 1 header",
+    "Wave 1 title",
+    "Wave 1 body",
+    "Wave 1 items",
+    "Wave 2 header",
+    "Wave 2 title",
+    "Wave 2 body",
+    "Wave 2 items",
+    "Wave 3 header",
+    "Wave 3 title",
+    "Wave 3 body",
+    "Wave 3 items",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 13,
+   "layout": "RJL Light",
+   "title": "What could change the answer: data conflicts, the main risks and the open questions",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Conflicts in the evidence",
+    "Conflicts in the evidence text",
+    "Risks",
+    "Risks text",
+    "Open questions",
+    "Open questions text",
+    "Unknowns: data still needed",
+    "Unknowns: data still needed text",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  },
+  {
+   "slide": 14,
+   "layout": "RJL Light",
+   "title": "Decisions requested from the executive committee, and the first 90 days",
+   "placeholders": [
+    {
+     "name": "Title 1",
+     "type": "TITLE",
+     "has_text": true
+    },
+    {
+     "name": "Slide Number Placeholder 0",
+     "type": "SLIDE_NUMBER",
+     "has_text": true
+    }
+   ],
+   "shapes": [
+    "Title 1",
+    "Slide Number Placeholder 0",
+    "Eyebrow",
+    "Example label",
+    "Decisions requested",
+    "Decisions requested text",
+    "Next steps",
+    "Next steps text",
+    "Sources"
+   ],
+   "charts": [],
+   "tables": [],
+   "has_notes": true
+  }
+ ]
+}
