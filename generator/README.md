@@ -13,9 +13,9 @@ Attribution: parts of this code are adapted from an MIT-licensed open-source dec
    values with quotes, locations, confidence and reviewer actions, plus each run's review and named second approval)
    and the engagement's approved register overlay, and writes the deliverable spec.
 2. **Check** (`rjl_di/checks.py`): schema, source hashes and versions, verbatim excerpts, values inside excerpts,
-   calculations recomputed, no fact resting on an assumption, every rendered claim approved (with its whole calculation
-   chain), every number on a slide tied to a claim, waterfalls reconcile, conflicts resolved or shown, separation of
-   duties, example labelling.
+   calculations recomputed, no fact resting on an assumption, every rendered claim approved (with its whole
+   calculation chain), every number on a slide tied to a claim, units ($M never shown as a percentage, one unit per
+   chart), waterfalls reconcile, conflicts resolved or shown, separation of duties, example labelling.
 3. **Render** (`rjl_di/pptx_render.py`, `rjl_di/xlsx_render.py`): only if the check has no failures. Deck on the RJL
    layouts with titles in title placeholders, editable native charts, sources and estimate labels on every slide,
    speaker notes listing every claim, its source, location and reviewer; DRAFT stamp until the final release is
@@ -23,7 +23,11 @@ Attribution: parts of this code are adapted from an MIT-licensed open-source dec
 
 ## Commands
 
-Run from this folder with Python 3.13 (the tested version) and `requirements.txt` installed. `rjl-di.py` lets the package run
+Run from this folder with Python 3.13 (the tested version) and the dependencies installed: `requirements.txt` holds the
+direct pins; `requirements.lock` holds every package with its SHA-256 hashes for Python 3.13 on Linux, and CI installs
+it with `pip install --require-hashes -r requirements.lock`. After changing a pin in `requirements.txt`, regenerate the
+lock with pip-tools (`pip-compile --generate-hashes --allow-unsafe --strip-extras --no-emit-index-url
+--output-file requirements.lock requirements.txt`) and keep its two header lines. `rjl-di.py` lets the package run
 under `python -I` (isolated mode).
 
 ```bash
@@ -76,5 +80,12 @@ package, imported only when a signed export is verified (Pyodide also ships a bu
 TMPDIR=/dev/shm/di-tmp python -I -m pytest tests -p no:cacheprovider
 ```
 
-71 tests: security (30), checks (15), rendering and traceability (11), Workflow Studio adapter (9), workflow
-definitions and ontology structure (6).
+134 tests: checks (50: at least one negative test for each of the 30 rule ids, NUM-02 exemptions, and a meta-test that
+fails if a rule id in `checks.py` has no negative test), security (30), Workflow Studio export signatures (19), rendering
+and traceability (11), golden-file structure (9), Workflow Studio adapter (9), workflow definitions and ontology
+structure (6).
+
+Golden files: `tests/golden/` holds JSON structure summaries of the approved example pack (slide layouts, titles,
+placeholders, shapes, chart types and series, tables; tab names, ranges, headers and every formula with its cell).
+`python -I tests/golden.py --check` renders the example and compares; after a deliberate, reviewed change to the
+example pack, `python -I tests/golden.py --write` rewrites them from `examples/insurer-operating-model/out/`.

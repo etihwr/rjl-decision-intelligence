@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: pip install -r generator/requirements.txt pytest
+          python-version: "3.13"
+      - run: pip install --require-hashes -r generator/requirements.lock
       - run: python -m pytest -q generator/tests
       - run: python -I generator/tests/golden.py --check

@@ -1,5 +1,5 @@
-# Pinned versions the prototype was built and tested with (Python 3.13). Hashes to be added with the
-# repository's lock file (backlog). PyMuPDF is deliberately absent (AGPL).
+# Direct dependencies, pinned (Python 3.13). The full set with every transitive dependency and its hashes is in
+# requirements.lock, which CI installs with --require-hashes. PyMuPDF is deliberately absent (AGPL).
 python-pptx==1.0.2
 openpyxl==3.1.5
 jsonschema==4.26.0
