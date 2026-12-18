@@ -271,6 +271,15 @@ def check(spec, base_dir=None, schema_path=SCHEMA_PATH):
         if stated and c.get("value") is not None and unit_family(c.get("format") or "dec1") != stated:
             r.add("UNIT-01", "fail", f"unit {c['unit']} is shown with format {c.get('format') or 'dec1'}; "
                                      f"a $M value is never shown as a percentage, nor a percentage as $M", where)
+        if t == "fact":
+            if c.get("assumption"):
+                r.add("AS-02", "fail", "a fact carries an assumption's basis, owner and range; keep it an assumption", where)
+            src = sources.get(c.get("source_id"))
+            if src and src.get("assumptions_only"):
+                r.add("AS-02", "fail", f"a fact cannot cite {src['id']}, which holds planning assumptions, not evidence", where)
+            elif src and re.search(r"assumption", f"{src.get('kind', '')} {c.get('location', '')}", re.I):
+                r.add("AS-02", "warn", f"a fact cites {src['id']} at a place that names assumptions; mark the source "
+                                      f"assumptions_only or confirm it is evidence", where)
         if t == "assumption":
             a = c.get("assumption")
             if not a:

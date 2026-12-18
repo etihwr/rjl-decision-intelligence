@@ -164,6 +164,26 @@ def test_fact_cannot_rest_on_assumption(spec):
     claim(spec, "N15")["type"] = "fact"
 
 
+
+@triggers("AS-02")
+def test_assumption_relabelled_as_fact_with_its_block(spec):
+    claim(spec, "A01")["type"] = "fact"
+
+
+@triggers("AS-02")
+def test_assumption_relabelled_as_fact_without_its_block(spec):
+    a = claim(spec, "A01")
+    a["type"] = "fact"
+    del a["assumption"]
+
+
+@triggers("AS-02", "warn")
+def test_fact_from_unmarked_assumptions_source_warns(spec):
+    next(s for s in spec["sources"] if s["id"] == "S09").pop("assumptions_only", None)
+    a = claim(spec, "A01")
+    a["type"] = "fact"
+    del a["assumption"]
+
 # ---------- claim types ----------
 @triggers("AS-01")
 def test_assumption_needs_owner_and_test(spec):

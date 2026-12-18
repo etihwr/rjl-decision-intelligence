@@ -176,7 +176,8 @@
    "permitted_use": "Prototype demonstration only",
    "sha256": "5d91c8dab23bc3fa5f6073ecbcc33210bdaf2d3cff0cdbd0935a4998d4163d9e",
    "version": "0.3",
-   "effective_date": "2026-12-01"
+   "effective_date": "2026-12-01",
+   "assumptions_only": true
   }
  ],
  "claims": [

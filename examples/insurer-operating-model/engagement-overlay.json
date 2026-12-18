@@ -144,7 +144,8 @@
    "owner": "Engagement lead (RJL)",
    "path": "sources/S09-planning-assumptions.md",
    "classification": "Example material",
-   "permitted_use": "Prototype demonstration only"
+   "permitted_use": "Prototype demonstration only",
+   "assumptions_only": true
   }
  ],
  "extracted_claims": [

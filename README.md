@@ -15,7 +15,7 @@ vocabulary), and the generator also runs on its own from the command line on the
 documents and example figures; nothing here is a client result. Workflow Studio exports in the example are unsigned
 example exports. See `backlog.md` for what is done and what remains.
 
-**How it was built:** with AI coding assistance, under fixed rules: a 30-rule checker that the renderers cannot
+**How it was built:** with AI coding assistance, under fixed rules: a 31-rule checker that the renderers cannot
 bypass, approved claims only, a named second approval before a final release, and tests for each rule. The tests and
 the evidence rules are the point.
 

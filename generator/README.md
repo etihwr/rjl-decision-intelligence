@@ -80,7 +80,7 @@ package, imported only when a signed export is verified (Pyodide also ships a bu
 TMPDIR=/dev/shm/di-tmp python -I -m pytest tests -p no:cacheprovider
 ```
 
-134 tests: checks (50: at least one negative test for each of the 30 rule ids, NUM-02 exemptions, and a meta-test that
+138 tests: checks (53: at least one negative test for each of the 31 rule ids, NUM-02 exemptions, and a meta-test that
 fails if a rule id in `checks.py` has no negative test), security (30), Workflow Studio export signatures (19), rendering
 and traceability (11), golden-file structure (9), Workflow Studio adapter (9), workflow definitions and ontology
 structure (6).
