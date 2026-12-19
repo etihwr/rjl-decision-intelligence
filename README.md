@@ -1,6 +1,13 @@
 # RJL Decision Intelligence
 
-Hypothesis-driven, evidence-backed advisory deliverables, generated only from evidence a person has approved.
+[![tests](https://github.com/etihwr/rjl-decision-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/etihwr/rjl-decision-intelligence/actions/workflows/tests.yml)
+[![licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE)
+
+An open-source generator that turns approved evidence into an executive deck and an evidence workbook.
+
+![The example engagement's 14-slide deck, each slide traced to its claims, workbook rows and quotes](docs/deck-view.png)
+
+*The example engagement's deck as shown at [rjlsol.com/decision-intelligence](https://rjlsol.com/decision-intelligence).*
 
 An engagement starts from a brief, an issue tree and a small set of hypotheses. Evidence is extracted from the source
 documents, each figure grounded in its quote and confirmed by a reviewer. Findings are classified (fact, analysis,
@@ -8,16 +15,29 @@ assumption, hypothesis, recommendation, unknown), calculations are recomputed, a
 test. Only then does the generator turn the approved register into an executive deck and an evidence workbook in which
 every number on a slide traces to a workbook row and a source.
 
-It runs on the RJL suite (Workflow Studio for the stages and approval gates, Ontology Studio for the evidence
+It runs on RJL Studio (Workflow Studio for the stages and approval gates, Ontology Studio for the evidence
 vocabulary), and the generator also runs on its own from the command line on the example below.
 
-**Status: early version (0.1).** The example engagement is an invented insurer, Corvane Mutual Insurance, with example
+**Version 0.1.** The example engagement is an invented insurer, Corvane Mutual Insurance, with example
 documents and example figures; nothing here is a client result. Workflow Studio exports in the example are unsigned
 example exports. See `backlog.md` for what is done and what remains.
 
 **How it was built:** with AI coding assistance, under fixed rules: a 31-rule checker that the renderers cannot
 bypass, approved claims only, a named second approval before a final release, and tests for each rule. The tests and
 the evidence rules are the point.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Brief and hypotheses] --> C[Evidence register]
+  B[Source documents] --> C
+  C --> D{31-rule checker}
+  D -->|every check passes| E[Renderers]
+  E --> F[Executive deck and evidence workbook]
+```
+
+Only claims a person has approved reach the deck, and the renderers refuse to run if any check fails.
 
 ## Try it
 
@@ -80,4 +100,5 @@ MIT-licensed open-source deck generator; its licence and what was reused are in 
 - `workflow/`: Workflow Studio definitions, engagement template, evidence extraction configuration and wiring.
 - `examples/insurer-operating-model/`: one complete example engagement and its generated pack.
 - `shots/`: three slides at scale 1.
+- `docs/`: the screenshot on this page.
 - `backlog.md`: what is done, what remains and acceptance criteria.
