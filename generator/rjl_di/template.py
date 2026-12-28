@@ -98,6 +98,8 @@ def build(master_path, out_path):
                     r.text = ""
     prs.core_properties.title = "RJL Decision Intelligence template"
     prs.core_properties.author = "RJL Solutions"
+    # No person in the file metadata: the saving application would otherwise keep its user name here.
+    prs.core_properties.last_modified_by = "RJL"
     prs.core_properties.comments = "Built from the RJL master deck layouts by rjl_di.template"
     prs.save(out_path)
     return out_path
