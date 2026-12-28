@@ -739,6 +739,8 @@ class DeckRenderer:
         cp.title = self.spec["deck"]["title"]
         cp.subject = self.spec["engagement"]["classification"]
         cp.author = "RJL Decision Intelligence generator"
+        # No person in the file metadata, whatever the template last carried.
+        cp.last_modified_by = "RJL"
         cp.keywords = "example" if self.spec["engagement"]["example"] else ""
         cp.comments = ("Released: final release approved." if self.released else "DRAFT: final release not approved.")
         os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)

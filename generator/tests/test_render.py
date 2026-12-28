@@ -139,3 +139,14 @@ def test_calculations_are_live_formulas(built, example_spec):
     rows = {r[0].value: r[2] for r in ws.iter_rows(min_row=4)}
     assert calc_ids <= set(rows)
     assert all(rows[i].data_type == "f" for i in calc_ids)
+
+
+def test_file_metadata_names_no_person(built):
+    """The deck's core properties name RJL or the generator, never the person who last saved a file."""
+    prs, _, _ = built
+    cp = prs.core_properties
+    assert cp.last_modified_by == "RJL"
+    assert cp.author == "RJL Decision Intelligence generator"
+    template = Presentation(str(pptx_render.TEMPLATE))
+    assert template.core_properties.last_modified_by == "RJL"
+    assert template.core_properties.author == "RJL Solutions"
